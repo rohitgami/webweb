@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gramin Rozgar - Employer Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #020402;
+            font-family: 'Inter', sans-serif;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+        }
+        
+        .tech-card {
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.08),
+                0 1px 0 0 rgba(255, 255, 255, 0.1) inset,
+                0 25px 50px -12px rgba(0,0,0,0.9),
+                0 0 40px rgba(0,0,0,0.4) inset;
+            background: rgba(20, 25, 22, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        /* Custom Dropdown Styling */
+        .custom-select {
+            background-color: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+        
+        .custom-select:focus {
+            background-color: rgba(0,0,0,0.5);
+            border-color: #10b981;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+        
+        .custom-select option {
+            background-color: #1c1c1e;
+            color: white;
+            padding: 10px;
+        }
+
+        /* Search Input Styling */
+        .custom-input {
+            background-color: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .custom-input:focus {
+            background-color: rgba(0,0,0,0.5);
+            border-color: #10b981;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+        .custom-input::placeholder { color: #9ca3af; }
+
+        .dark-surface {
+            background: linear-gradient(160deg, rgba(15,20,18,0.95) 0%, rgba(5,10,8,0.98) 100%);
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.6);
+        }
+
+        .category-btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.2s ease;
+        }
+        .category-btn:hover {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .border-tech { border-color: rgba(255,255,255,0.1); }
+
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+        /* Animation classes */
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .nav-active { background-color: rgba(255,255,255,0.15) !important; color: white !important; }
+        
+        /* Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #10b981;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #10b981;
+        }
+
+        /* --- LIGHT MODE OVERRIDES --- */
+        body.light-mode {
+            background-color: #f3f4f6;
+            color: #111827;
+            background-image: none;
+        }
+        body.light-mode .tech-card {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 60px -15px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        body.light-mode .text-white { color: #111827 !important; }
+        body.light-mode .text-gray-200 { color: #374151 !important; }
+        body.light-mode .text-gray-300 { color: #4b5563 !important; }
+        body.light-mode .text-gray-400 { color: #6b7280 !important; }
+        body.light-mode .text-gray-500 { color: #9ca3af !important; }
+        
+        /* Invert glass backgrounds for light mode */
+        body.light-mode .bg-white\/5, body.light-mode .bg-white\/10 {
+            background-color: rgba(0,0,0,0.05) !important;
+            border-color: rgba(0,0,0,0.05) !important;
+        }
+        body.light-mode .bg-black\/20, body.light-mode .bg-black\/30 {
+            background-color: #ffffff !important;
+            border-color: #e5e7eb !important;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        body.light-mode .border-white\/10, body.light-mode .border-white\/5 {
+            border-color: rgba(0,0,0,0.1) !important;
+        }
+        
+        /* Inputs in light mode */
+        body.light-mode input, body.light-mode select, body.light-mode .custom-select, body.light-mode .custom-input, body.light-mode textarea {
+            background-color: #ffffff !important;
+            color: #111827 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Modal specific adjustments */
+        body.light-mode #post-job-modal > div, body.light-mode #candidate-modal > div {
+            background-color: #ffffff;
+            border-color: #e5e7eb;
+        }
+        
+        /* Specific Fixes for Employer Theme */
+        .status-badge-active { background-color: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .status-badge-closed { background-color: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        
+    </style>
+</head>
+
+<body class="h-screen w-full flex flex-col p-0 sm:p-4 md:p-6 overflow-hidden relative selection:bg-emerald-500 selection:text-white">
+
+    <!-- Ambient Background -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+        <div class="absolute top-[-10%] right-[-5%] w-[60vw] h-[60vw] bg-emerald-900/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-20%] left-[-10%] w-[50vw] h-[50vw] bg-blue-900/20 rounded-full blur-[100px]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(45deg,transparent_40%,rgba(255,255,255,0.03)_50%,transparent_60%)]"></div>
+    </div>
+
+    <!-- Main Card Container -->
+    <div class="relative w-full h-full tech-card z-10 flex flex-col overflow-hidden transition-all duration-700 rounded-none sm:rounded-[24px]">
+        
+        <!-- Glass Highlight Border -->
+        <div class="absolute inset-0 rounded-none sm:rounded-[24px] border border-white/5 pointer-events-none z-30"></div>
+
+        <!-- HEADER -->
+        <div class="flex-none flex items-center w-full h-16 px-4 md:px-8 border-b border-tech bg-black/10 backdrop-blur-md z-40">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500 flex items-center justify-center text-black font-bold shadow-lg shadow-emerald-900/50">
+                    <i data-lucide="briefcase" width="20"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-sm tracking-wide">GRAMIN<span class="text-emerald-500">ROZGAR</span></h1>
+                    <p id="t-subtitle" class="text-[10px] text-gray-500 uppercase tracking-wider hidden sm:block">Employer Portal</p>
+                </div>
+            </div>
+            
+            <div class="flex-1"></div>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center bg-white/5 rounded-full px-1 py-1 border border-white/5 mr-6">
+                <button id="nav-btn-home" onclick="switchView('home')" class="px-5 py-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-white transition-colors nav-active">Home</button>
+                <button id="nav-btn-postings" onclick="switchView('postings')" class="px-5 py-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-white transition-colors">My Jobs</button>
+                <button id="nav-btn-candidates" onclick="switchView('candidates')" class="px-5 py-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-white transition-colors">Candidates</button>
+                <button id="nav-btn-settings" onclick="switchView('settings')" class="px-5 py-1.5 rounded-full text-xs font-medium text-gray-400 hover:text-white transition-colors">Settings</button>
+            </div>
+
+            <!-- Language Toggle -->
+            <div class="flex items-center gap-3 mr-2 cursor-pointer select-none" onclick="toggleLanguage()">
+                <span id="label-en" class="text-xs font-bold text-emerald-400 transition-colors">En</span>
+                <div id="toggle-bg" class="w-10 h-5 bg-gray-700 rounded-full relative p-0.5 shadow-inner transition-all duration-300 border border-white/10">
+                    <div id="toggle-circle" class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full transition-all duration-300 shadow-sm"></div>
+                </div>
+                <span id="label-hi" class="text-xs font-bold text-gray-500 font-['Hind'] transition-colors">gujrati</span>
+            </div>
+
+            <!-- Mobile Menu Trigger -->
+            <button class="ml-4 md:hidden text-gray-400 hover:text-white" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" width="24"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden absolute top-16 left-0 w-full bg-[#1c1c1e] z-50 border-b border-tech p-4 flex flex-col gap-2 md:hidden animate-in slide-in-from-top-2">
+            <button id="mob-nav-home" onclick="switchView('home'); toggleMobileMenu()" class="text-left p-3 rounded-lg hover:bg-white/5 text-gray-300">Home</button>
+            <button id="mob-nav-postings" onclick="switchView('postings'); toggleMobileMenu()" class="text-left p-3 rounded-lg hover:bg-white/5 text-gray-300">My Jobs</button>
+            <button id="mob-nav-candidates" onclick="switchView('candidates'); toggleMobileMenu()" class="text-left p-3 rounded-lg hover:bg-white/5 text-gray-300">Candidates</button>
+            <button id="mob-nav-settings" onclick="switchView('settings'); toggleMobileMenu()" class="text-left p-3 rounded-lg hover:bg-white/5 text-gray-300">Settings</button>
+        </div>
+
+        <!-- MAIN SCROLLABLE AREA -->
+        <div class="flex-1 overflow-y-auto custom-scroll relative">
+            
+            <!-- ================= VIEW: HOME ================= -->
+            <div id="view-home" class="grid grid-cols-1 md:grid-cols-12 min-h-full fade-in">
+                <!-- Left Column -->
+                <div class="md:col-span-6 flex flex-col h-auto md:h-full relative">
+                    <div class="flex-none md:flex-[5] border-b border-tech p-6 md:p-8 flex flex-col justify-center relative">
+                        <h2 class="text-3xl md:text-5xl font-semibold text-white mb-2 leading-tight">
+                            <span id="t-hero-1">Hire Staff</span> <br/>
+                            <span id="t-hero-2" class="text-gray-400 text-2xl font-normal">For Your Business</span>
+                        </h2>
+                        
+                        <!-- Actions -->
+                        <div class="mt-8 mb-3 w-full flex flex-col gap-4">
+                             <button onclick="openPostJobModal()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-emerald-900/50 transition-colors flex items-center justify-center gap-3 text-lg">
+                                <i data-lucide="plus-circle" width="22"></i>
+                                <span id="t-post-job-btn">Post a New Job</span>
+                            </button>
+                            <p class="text-gray-500 text-xs ml-1 flex items-center gap-1"><i data-lucide="info" width="12"></i> <span id="t-free-posting">First 3 job postings are free</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Profile/Stats -->
+                    <div class="flex-none md:flex-[4] p-6 md:p-8 flex flex-col justify-end">
+                        <div onclick="switchView('settings')" class="bg-white/5 border border-white/5 rounded-2xl p-4 flex items-center gap-4 hover:bg-white/10 transition-colors cursor-pointer">
+                            <div class="relative">
+                                <div class="w-14 h-14 rounded-xl bg-gray-700 border-2 border-gray-600 overflow-hidden flex items-center justify-center">
+                                    <i data-lucide="building-2" class="text-gray-400" width="28"></i>
+                                </div>
+                                <div class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-[#1e2320] flex items-center justify-center">
+                                    <i data-lucide="check" width="8" class="text-black font-bold"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <div id="t-welcome" class="text-xs text-gray-400">Employer Profile</div>
+                                <div class="text-base font-bold text-white" id="home-profile-name">Sharma Enterprises</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Stats Grid) -->
+                <div class="md:col-span-6 flex flex-col h-auto md:h-full border-t md:border-t-0 md:border-l border-tech p-6 md:p-8 gap-6">
+                    <h3 id="t-dash-title" class="text-xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="bar-chart-2" class="text-emerald-400"></i> Dashboard
+                    </h3>
+
+                    <div class="grid grid-cols-2 gap-4 h-full">
+                        <!-- Stat Card 1 -->
+                        <div onclick="switchView('postings')" class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition-all cursor-pointer group flex flex-col justify-between">
+                            <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 mb-2">
+                                <i data-lucide="briefcase" width="20"></i>
+                            </div>
+                            <div>
+                                <h4 id="t-stat-1-lbl" class="text-gray-400 text-xs font-medium uppercase tracking-wide">Active Jobs</h4>
+                                <p id="t-stat-1-val" class="text-3xl font-bold text-white mt-1">0</p>
+                            </div>
+                        </div>
+
+                        <!-- Stat Card 2 -->
+                        <div onclick="switchView('candidates')" class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition-all cursor-pointer group flex flex-col justify-between">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 mb-2">
+                                <i data-lucide="users" width="20"></i>
+                            </div>
+                            <div>
+                                <h4 id="t-stat-2-lbl" class="text-gray-400 text-xs font-medium uppercase tracking-wide">New Applications</h4>
+                                <p id="t-stat-2-val" class="text-3xl font-bold text-white mt-1">0</p>
+                            </div>
+                        </div>
+
+                        <!-- Stat Card 3 -->
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition-all cursor-pointer group flex flex-col justify-between col-span-2">
+                            <div class="flex justify-between items-start">
+                                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400 mb-2">
+                                    <i data-lucide="phone-call" width="20"></i>
+                                </div>
+                                <span id="t-stat-badge" class="text-xs bg-purple-500/10 text-purple-400 px-2 py-1 rounded border border-purple-500/20">This Week</span>
+                            </div>
+                            <div>
+                                <h4 id="t-stat-3-lbl" class="text-gray-400 text-xs font-medium uppercase tracking-wide">Interviews Scheduled</h4>
+                                <p id="t-stat-3-val" class="text-3xl font-bold text-white mt-1">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= VIEW: POSTINGS (MY JOBS) ================= -->
+            <div id="view-postings" class="hidden min-h-full p-4 md:p-8 fade-in flex-col gap-6">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="list" class="text-emerald-400"></i> <span id="t-jobs-header">My Job Postings</span></h2>
+                    <button onclick="openPostJobModal()" class="text-xs bg-emerald-500 px-4 py-2 rounded-lg text-white font-bold hover:bg-emerald-600 transition-colors shadow-lg shadow-emerald-900/40 flex items-center gap-2">
+                        <i data-lucide="plus" width="14"></i> <span id="t-jobs-add">Add Job</span>
+                    </button>
+                </div>
+                
+                <!-- Jobs List -->
+                <div id="my-jobs-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- ================= VIEW: CANDIDATES ================= -->
+            <div id="view-candidates" class="hidden min-h-full p-4 md:p-8 fade-in flex-col gap-6">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="user-check" class="text-emerald-400"></i> <span id="t-cand-header">Applications</span></h2>
+                
+                <div class="flex gap-2 overflow-x-auto pb-2" id="candidate-filters">
+                    <button onclick="filterCandidates('All')" id="btn-filter-all" class="px-4 py-1.5 bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 rounded-lg text-xs font-bold whitespace-nowrap transition-colors">All Applications</button>
+                    <button onclick="filterCandidates('Shortlisted')" id="btn-filter-short" class="px-4 py-1.5 bg-white/5 border border-white/10 text-gray-400 rounded-lg text-xs font-medium hover:bg-white/10 whitespace-nowrap transition-colors">Shortlisted</button>
+                    <button onclick="filterCandidates('Rejected')" id="btn-filter-reject" class="px-4 py-1.5 bg-white/5 border border-white/10 text-gray-400 rounded-lg text-xs font-medium hover:bg-white/10 whitespace-nowrap transition-colors">Rejected</button>
+                </div>
+
+                <div id="candidates-container" class="space-y-3">
+                     <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- ================= VIEW: SETTINGS ================= -->
+            <div id="view-settings" class="hidden min-h-full p-4 md:p-8 fade-in flex-col gap-6">
+                <h2 class="text-2xl font-bold text-white flex items-center gap-2"><i data-lucide="settings" class="text-emerald-400"></i> <span id="t-settings-header">Settings</span></h2>
+                
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 id="t-cinfo-header" class="text-lg font-bold text-white">Company Information</h3>
+                        <button onclick="saveProfileSettings()" id="t-settings-save" class="text-xs bg-white/10 px-3 py-1.5 rounded-lg text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/10 transition-colors">Save Changes</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                        <div>
+                            <label id="t-lbl-cname" class="text-xs text-gray-400 block mb-1.5 ml-1">Company / Farm Name</label>
+                            <input type="text" id="settings-name" value="Sharma Enterprises" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-500 outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label id="t-lbl-cphone" class="text-xs text-gray-400 block mb-1.5 ml-1">Contact Number</label>
+                            <input type="text" id="settings-phone" value="+91 98765 43210" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-500 outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label id="t-lbl-cloc" class="text-xs text-gray-400 block mb-1.5 ml-1">Headquarters Location</label>
+                            <input type="text" id="settings-location" value="Pune, Maharashtra" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-500 outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label id="t-lbl-reg" class="text-xs text-gray-400 block mb-1.5 ml-1">Registration / GST No (Optional)</label>
+                            <input type="text" id="settings-reg" value="GSTIN12345678" class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-500 outline-none transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theme Toggle -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                         <div class="p-2 bg-purple-500/20 text-purple-400 rounded-lg">
+                            <i data-lucide="moon" width="18" id="theme-icon"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-200 font-medium" id="theme-label">Dark Mode</p>
+                            <p id="t-theme-desc" class="text-[10px] text-gray-500">Adjust appearance</p>
+                        </div>
+                    </div>
+                    <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                        <input type="checkbox" name="theme-toggle" id="theme-toggle" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-gray-600 checked:right-0 checked:border-emerald-500" checked onchange="toggleTheme()"/>
+                        <label for="theme-toggle" class="toggle-label block overflow-hidden h-5 rounded-full bg-gray-600 cursor-pointer checked:bg-emerald-500"></label>
+                    </div>
+                </div>
+
+                 <button class="w-full bg-red-500/10 border border-red-500/20 text-red-400 font-bold py-3 rounded-xl hover:bg-red-500 hover:text-white transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="log-out" width="18"></i> <span id="t-logout">Log Out</span>
+                 </button>
+            </div>
+        </div>
+
+        <!-- POST/EDIT JOB MODAL -->
+        <div id="post-job-modal" class="hidden absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+            <div class="bg-[#1c1c1e] border border-white/10 w-full max-w-lg rounded-2xl shadow-2xl relative flex flex-col max-h-[90vh]">
+                 <div class="p-6 overflow-y-auto custom-scroll">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white" id="t-modal-post-title">Post a New Job</h3>
+                        <button onclick="closePostJobModal()" class="text-gray-400 hover:text-white"><i data-lucide="x" width="20"></i></button>
+                    </div>
+                    
+                    <form id="post-job-form" onsubmit="handlePostJob(event)" class="space-y-4">
+                        <div>
+                            <label id="t-lbl-job-title" class="text-xs text-gray-400 block mb-1">Job Title</label>
+                            <input type="text" id="post-title" required placeholder="e.g. Tractor Driver" class="custom-input w-full rounded-xl px-4 py-3 text-sm text-white">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label id="t-lbl-category" class="text-xs text-gray-400 block mb-1">Category</label>
+                                <select id="post-category" class="custom-select w-full rounded-xl px-4 py-3 text-sm text-white">
+                                    <option value="driver">Driver</option>
+                                    <option value="agriculture">Agriculture</option>
+                                    <option value="construction">Labor</option>
+                                    <option value="electrician">Electrician</option>
+                                    <option value="security">Security</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label id="t-lbl-salary" class="text-xs text-gray-400 block mb-1">Salary (Monthly)</label>
+                                <input type="text" id="post-salary" required placeholder="e.g. ₹15,000" class="custom-input w-full rounded-xl px-4 py-3 text-sm text-white">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label id="t-lbl-location" class="text-xs text-gray-400 block mb-1">Location</label>
+                                <input type="text" id="post-location" required placeholder="City, District" class="custom-input w-full rounded-xl px-4 py-3 text-sm text-white">
+                            </div>
+                            <div>
+                                <label id="t-lbl-landmark" class="text-xs text-gray-400 block mb-1">Landmark</label>
+                                <input type="text" id="post-landmark" placeholder="Near..." class="custom-input w-full rounded-xl px-4 py-3 text-sm text-white">
+                            </div>
+                        </div>
+                        <div>
+                             <label id="t-lbl-desc" class="text-xs text-gray-400 block mb-1">Job Description</label>
+                             <textarea id="post-desc" rows="3" class="custom-input w-full rounded-xl px-4 py-3 text-sm text-white" placeholder="Describe the work briefly..."></textarea>
+                        </div>
+                        <button type="submit" id="btn-post-submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg mt-2">Publish Job</button>
+                    </form>
+                 </div>
+            </div>
+        </div>
+
+        <!-- CANDIDATE PROFILE MODAL -->
+        <div id="candidate-modal" class="hidden absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+            <div class="bg-[#1c1c1e] border border-white/10 w-full max-w-2xl rounded-2xl shadow-2xl relative flex flex-col max-h-[90vh]">
+                <!-- Close Button -->
+                <button onclick="closeCandidateModal()" class="absolute top-4 right-4 p-2 bg-white/5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors z-10">
+                    <i data-lucide="x" width="20"></i>
+                </button>
+
+                <!-- Modal Content -->
+                <div class="p-6 sm:p-8 overflow-y-auto custom-scroll">
+                    
+                    <!-- Header -->
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8 border-b border-white/5 pb-6">
+                        <div class="w-24 h-24 rounded-full border-4 border-emerald-500/20 overflow-hidden bg-gray-700 shadow-xl flex-shrink-0">
+                            <img id="modal-c-img" src="" alt="Candidate" class="w-full h-full object-cover">
+                        </div>
+                        <div class="text-center sm:text-left flex-1">
+                            <h2 id="modal-c-name" class="text-2xl font-bold text-white mb-1">Candidate Name</h2>
+                            <p class="text-sm text-gray-400 mb-3 flex items-center justify-center sm:justify-start gap-1">
+                                <span id="t-lbl-applied-for">Applied for</span> <span id="modal-c-job" class="text-emerald-400 font-medium ml-1">Job Title</span>
+                            </p>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                                <span id="modal-c-status" class="text-xs font-bold px-3 py-1 rounded-full border border-white/10 bg-white/5 text-gray-300">Status</span>
+                                <span id="modal-c-loc" class="text-xs font-medium px-3 py-1 rounded-full border border-white/10 bg-white/5 text-gray-400 flex items-center gap-1"><i data-lucide="map-pin" width="10"></i> Location</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+                        <div class="bg-black/20 p-3 rounded-xl border border-white/5 text-center">
+                            <p id="t-lbl-exp" class="text-[10px] text-gray-500 uppercase mb-1">Experience</p>
+                            <p id="modal-c-exp" class="text-sm font-bold text-white">3 Years</p>
+                        </div>
+                        <div class="bg-black/20 p-3 rounded-xl border border-white/5 text-center">
+                            <p id="t-lbl-age" class="text-[10px] text-gray-500 uppercase mb-1">Age</p>
+                            <p id="modal-c-age" class="text-sm font-bold text-white">28</p>
+                        </div>
+                        <div class="bg-black/20 p-3 rounded-xl border border-white/5 text-center">
+                            <p id="t-lbl-edu" class="text-[10px] text-gray-500 uppercase mb-1">Education</p>
+                            <p id="modal-c-edu" class="text-sm font-bold text-white">10th Pass</p>
+                        </div>
+                        <div class="bg-black/20 p-3 rounded-xl border border-white/5 text-center">
+                            <p id="t-lbl-gender" class="text-[10px] text-gray-500 uppercase mb-1">Gender</p>
+                            <p id="modal-c-gender" class="text-sm font-bold text-white">Male</p>
+                        </div>
+                    </div>
+
+                    <!-- Skills & Bio -->
+                    <div class="space-y-6 mb-8">
+                        <div>
+                            <h4 id="t-lbl-skills" class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">Skills</h4>
+                            <div id="modal-c-skills" class="flex flex-wrap gap-2">
+                                <!-- Skills injected here -->
+                            </div>
+                        </div>
+                        <div>
+                            <h4 id="t-lbl-bio" class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">About Candidate</h4>
+                            <p id="modal-c-bio" class="text-sm text-gray-300 leading-relaxed bg-white/5 p-4 rounded-xl border border-white/5">
+                                Candidate bio description goes here.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Bar (Sticky Bottom) -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                         <a id="modal-c-call" href="#" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-900/40 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="phone" width="18"></i> <span id="t-btn-call">Call Candidate</span>
+                        </a>
+                        <div class="flex gap-3 flex-1">
+                             <button id="modal-btn-shortlist" class="flex-1 bg-white/5 hover:bg-white/10 text-emerald-400 font-semibold py-3.5 rounded-xl border border-emerald-500/20 transition-all">
+                                Shortlist
+                            </button>
+                             <button id="modal-btn-reject" class="flex-1 bg-white/5 hover:bg-red-500/10 text-red-400 font-semibold py-3.5 rounded-xl border border-red-500/20 transition-all hover:bg-red-500/10">
+                                Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST CONTAINER -->
+        <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-3 pointer-events-none"></div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        let currentLang = localStorage.getItem('gramin_emp_lang') || 'en';
+        let currentCandidateFilter = 'All';
+        let editingJobId = null;
+        
+        // --- MOCK DATA ---
+        let myJobs = [
+            { id: 1, title: "Tractor Driver", title_hi: "ट्रैक्टर ड्राइवर", location: "Pune, MH", landmark: "Near Mulshi Dam", salary: "₹18,000", applicants: 12, status: "Active", date: "2 days ago", category: "driver", description: "Looking for an experienced tractor driver for seasonal harvest. Must know how to operate Mahindra tractors." },
+            { id: 2, title: "Farm Labor", title_hi: "खेत मजदूर", location: "Nashik, MH", landmark: "Panchavati Area", salary: "₹500/day", applicants: 4, status: "Active", date: "5 days ago", category: "agriculture", description: "Daily wage laborers needed for grape harvesting. Morning shift available." },
+            { id: 3, title: "Security Guard", title_hi: "सुरक्षा गार्ड", location: "Mumbai, MH", landmark: "Andheri East", salary: "₹15,000", applicants: 8, status: "Closed", date: "2 weeks ago", category: "security", description: "Night shift security guard for warehouse. Ex-servicemen preferred." }
+        ];
+
+        let candidates = [
+            { 
+                id: 101, 
+                name: "Raju Kumar", 
+                job: "Tractor Driver", 
+                exp: "3 Years", 
+                location: "Pune, MH", 
+                status: "Applied", 
+                img: "https://api.dicebear.com/7.x/avataaars/svg?seed=Raju",
+                age: 28,
+                gender: "Male",
+                education: "10th Pass",
+                phone: "+91 98765 43210",
+                skills: ["Tractor Driving", "Plowing", "Minor Repair"],
+                bio: "Experienced tractor driver with 3 years of work in sugarcane farms. Familiar with Mahindra and John Deere tractors. Can work long hours during harvest season."
+            },
+            { 
+                id: 102, 
+                name: "Vijay Singh", 
+                job: "Farm Labor", 
+                exp: "Fresher", 
+                location: "Nashik, MH", 
+                status: "Shortlisted", 
+                img: "https://api.dicebear.com/7.x/avataaars/svg?seed=Vijay",
+                age: 22,
+                gender: "Male",
+                education: "8th Pass",
+                phone: "+91 99887 76655",
+                skills: ["Harvesting", "Loading", "Hardworking"],
+                bio: "Hardworking young man looking for daily wage farm work. Physically fit and ready to do heavy lifting and harvesting work."
+            },
+            { 
+                id: 103, 
+                name: "Amit Patel", 
+                job: "Tractor Driver", 
+                exp: "5 Years", 
+                location: "Pune, MH", 
+                status: "Applied", 
+                img: "https://api.dicebear.com/7.x/avataaars/svg?seed=Amit",
+                age: 32,
+                gender: "Male",
+                education: "12th Pass",
+                phone: "+91 91234 56789",
+                skills: ["Heavy Machinery", "Driving", "Team Lead"],
+                bio: "Senior driver with 5 years experience. Can manage other laborers and oversee farm logistics."
+            },
+            { 
+                id: 104, 
+                name: "Suresh Rao", 
+                job: "Security Guard", 
+                exp: "2 Years", 
+                location: "Mumbai, MH", 
+                status: "Rejected", 
+                img: "https://api.dicebear.com/7.x/avataaars/svg?seed=Suresh",
+                age: 45,
+                gender: "Male",
+                education: "10th Pass",
+                phone: "+91 88990 01122",
+                skills: ["Night Watch", "Gate Keeping"],
+                bio: "Ex-army personnel looking for security guard job. Disciplined and reliable."
+            }
+        ];
+
+        // --- TRANSLATIONS ---
+        const translations = {
+            en: {
+                subtitle: "Employer Portal",
+                nav_home: "Home", nav_postings: "My Jobs", nav_candidates: "Candidates", nav_settings: "Settings",
+                hero1: "Hire Staff", hero2: "For Your Business",
+                post_job_btn: "Post a New Job", free_posting: "First 3 job postings are free",
+                dash_title: "Dashboard",
+                stat1_lbl: "Active Jobs", stat2_lbl: "New Applications", stat3_lbl: "Interviews Scheduled",
+                jobs_header: "My Job Postings", jobs_add: "Add Job",
+                cand_header: "Applications",
+                settings_header: "Settings", cinfo_header: "Company Information",
+                lbl_cname: "Company / Farm Name", lbl_cphone: "Contact Number", lbl_cloc: "Headquarters Location", lbl_reg: "Registration / GST No",
+                logout: "Log Out",
+                modal_post_title: "Post a New Job", modal_edit_title: "Edit Job Details",
+                status_active: "Active", status_closed: "Closed",
+                status_applied: "Applied", status_shortlisted: "Shortlisted", status_rejected: "Rejected",
+                
+                // Form Labels & Placeholders
+                lbl_job_title: "Job Title", pl_job_title: "e.g. Tractor Driver",
+                lbl_category: "Category", 
+                lbl_salary: "Salary (Monthly)", pl_salary: "e.g. ₹15,000",
+                lbl_location: "Location", pl_location: "City, District",
+                lbl_landmark: "Landmark", pl_landmark: "Near...",
+                lbl_desc: "Job Description", pl_desc: "Describe the work briefly...",
+                btn_publish: "Publish Job", btn_update: "Update Job",
+
+                // Job Card Stats
+                stat_applicants: "Applicants", stat_hired: "Hired",
+                btn_view_applicants: "View Applicants",
+
+                // Candidate Modal & List
+                lbl_applied_for: "Applied for",
+                lbl_exp: "Experience", lbl_age: "Age", lbl_edu: "Education", lbl_gender: "Gender",
+                lbl_skills: "Skills", lbl_bio: "About Candidate",
+                btn_view_profile: "View Profile", btn_call: "Call Candidate",
+                btn_shortlist: "Shortlist", btn_reject: "Reject",
+                val_male: "Male", val_fresher: "Fresher", val_years: "Years",
+
+                // Filter Buttons
+                filter_all: "All Applications", filter_short: "Shortlisted", filter_reject: "Rejected",
+                
+                // Settings
+                settings_save: "Save Changes", theme_desc: "Adjust appearance", stat_badge: "This Week"
+            },
+            hi: {
+                subtitle: "नियोक्ता पोर्टल",
+                nav_home: "होम", nav_postings: "मेरी नौकरियां", nav_candidates: "उम्मीदवार", nav_settings: "सेटिंग्स",
+                hero1: "कर्मचारी नियुक्त करें", hero2: "अपने व्यवसाय के लिए",
+                post_job_btn: "नई नौकरी पोस्ट करें", free_posting: "पहली 3 जॉब पोस्टिंग मुफ्त हैं",
+                dash_title: "डैशबोर्ड",
+                stat1_lbl: "सक्रिय नौकरियां", stat2_lbl: "नए आवेदन", stat3_lbl: "साक्षात्कार निर्धारित",
+                jobs_header: "मेरी जॉब पोस्टिंग", jobs_add: "नौकरी जोड़ें",
+                cand_header: "आवेदन",
+                settings_header: "सेटिंग्स", cinfo_header: "कंपनी की जानकारी",
+                lbl_cname: "कंपनी / फार्म का नाम", lbl_cphone: "संपर्क नंबर", lbl_cloc: "मुख्यालय स्थान", lbl_reg: "पंजीकरण / जीएसटी नंबर",
+                logout: "लॉग आउट",
+                modal_post_title: "नई नौकरी पोस्ट करें", modal_edit_title: "नौकरी विवरण संपादित करें",
+                status_active: "सक्रिय", status_closed: "बंद",
+                status_applied: "आवेदन किया", status_shortlisted: "चयनित", status_rejected: "अस्वीकृत",
+
+                // Form Labels & Placeholders
+                lbl_job_title: "नौकरी का नाम", pl_job_title: "उदा. ट्रैक्टर ड्राइवर",
+                lbl_category: "श्रेणी",
+                lbl_salary: "वेतन (मासिक)", pl_salary: "उदा. ₹15,000",
+                lbl_location: "स्थान", pl_location: "शहर, जिला",
+                lbl_landmark: "लैंडमार्क", pl_landmark: "पास...",
+                lbl_desc: "नौकरी का विवरण", pl_desc: "काम का संक्षेप में वर्णन करें...",
+                btn_publish: "नौकरी प्रकाशित करें", btn_update: "नौकरी अपडेट करें",
+
+                // Job Card Stats
+                stat_applicants: "आवेदक", stat_hired: "नियुक्त",
+                btn_view_applicants: "आवेदक देखें",
+
+                // Candidate Modal & List
+                lbl_applied_for: "के लिए आवेदन किया",
+                lbl_exp: "अनुभव", lbl_age: "उम्र", lbl_edu: "शिक्षा", lbl_gender: "लिंग",
+                lbl_skills: "कौशल", lbl_bio: "उम्मीदवार के बारे में",
+                btn_view_profile: "प्रोफाइल देखें", btn_call: "कॉल करें",
+                btn_shortlist: "चयनित करें", btn_reject: "अस्वीकार करें",
+                val_male: "पुरुष", val_fresher: "फ्रेशर", val_years: "वर्ष",
+
+                // Filter Buttons
+                filter_all: "सभी आवेदन", filter_short: "चयनित", filter_reject: "अस्वीकृत",
+
+                // Settings
+                settings_save: "बदलाव सहेजें", theme_desc: "दिखावट बदलें", stat_badge: "इस सप्ताह"
+            }
+        };
+
+        window.onload = () => {
+            updateToggleUI();
+            updateText();
+            renderJobs();
+            renderCandidates();
+            updateDashboardStats(); 
+            
+            const savedName = localStorage.getItem('gramin_emp_name');
+            if(savedName) {
+                document.getElementById('settings-name').value = savedName;
+                document.getElementById('home-profile-name').textContent = savedName;
+            }
+        };
+
+        function updateDashboardStats() {
+            const activeJobsCount = myJobs.filter(j => j.status === 'Active').length;
+            const newAppsCount = candidates.filter(c => c.status === 'Applied').length;
+            const interviewsCount = candidates.filter(c => c.status === 'Shortlisted').length;
+
+            const stat1 = document.getElementById('t-stat-1-val');
+            const stat2 = document.getElementById('t-stat-2-val');
+            const stat3 = document.getElementById('t-stat-3-val');
+            
+            if(stat1) stat1.textContent = activeJobsCount;
+            if(stat2) stat2.textContent = newAppsCount;
+            if(stat3) stat3.textContent = interviewsCount;
+        }
+
+        function switchView(viewName) {
+            ['home', 'postings', 'candidates', 'settings'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const btn = document.getElementById(`nav-btn-${v}`);
+                if(btn) btn.classList.remove('nav-active');
+            });
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-btn-${viewName}`);
+            if(activeBtn) activeBtn.classList.add('nav-active');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function toggleTheme() {
+            const isDark = document.getElementById('theme-toggle').checked;
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            
+            if (isDark) {
+                body.classList.remove('light-mode');
+                icon.setAttribute('data-lucide', 'moon');
+                label.textContent = "Dark Mode";
+            } else {
+                body.classList.add('light-mode');
+                icon.setAttribute('data-lucide', 'sun');
+                label.textContent = "Light Mode";
+            }
+            lucide.createIcons();
+        }
+
+        function updateToggleUI() {
+            const circle = document.getElementById('toggle-circle');
+            const lblEn = document.getElementById('label-en');
+            const lblHi = document.getElementById('label-hi');
+            
+            if (currentLang === 'hi') {
+                circle.style.transform = 'translateX(18px)';
+                lblEn.classList.replace('text-emerald-400', 'text-gray-500');
+                lblHi.classList.replace('text-gray-500', 'text-emerald-400');
+            } else {
+                circle.style.transform = 'translateX(0px)';
+                lblHi.classList.replace('text-emerald-400', 'text-gray-500');
+                lblEn.classList.replace('text-gray-500', 'text-emerald-400');
+            }
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            localStorage.setItem('gramin_emp_lang', currentLang);
+            updateToggleUI();
+            updateText();
+            renderJobs(); 
+            renderCandidates();
+        }
+
+        function updateText() {
+            const t = translations[currentLang];
+            const set = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
+            const setPlaceholder = (id, txt) => { const el = document.getElementById(id); if(el) el.placeholder = txt; };
+            
+            // Standard Text Update
+            Object.keys(t).forEach(key => set(`t-${key.replace(/_/g, '-')}`, t[key]));
+            
+            // Specific overrides
+            set('mob-nav-home', t.nav_home);
+            set('mob-nav-postings', t.nav_postings);
+            set('mob-nav-candidates', t.nav_candidates);
+            set('mob-nav-settings', t.nav_settings);
+            set('btn-post-submit', editingJobId ? t.btn_update : t.btn_publish);
+            
+            // Filters
+            set('btn-filter-all', t.filter_all);
+            set('btn-filter-short', t.filter_short);
+            set('btn-filter-reject', t.filter_reject);
+
+            // Modal Buttons
+            set('modal-btn-shortlist', t.btn_shortlist);
+            set('modal-btn-reject', t.btn_reject);
+
+            // Placeholders
+            setPlaceholder('post-title', t.pl_job_title);
+            setPlaceholder('post-salary', t.pl_salary);
+            setPlaceholder('post-location', t.pl_location);
+            setPlaceholder('post-landmark', t.pl_landmark);
+            setPlaceholder('post-desc', t.pl_desc);
+        }
+
+        function filterCandidates(status) {
+            currentCandidateFilter = status;
+            renderCandidates();
+            
+            const btns = {
+                'All': document.getElementById('btn-filter-all'),
+                'Shortlisted': document.getElementById('btn-filter-short'),
+                'Rejected': document.getElementById('btn-filter-reject')
+            };
+
+            Object.values(btns).forEach(btn => {
+                if(btn) btn.className = "px-4 py-1.5 bg-white/5 border border-white/10 text-gray-400 rounded-lg text-xs font-medium hover:bg-white/10 whitespace-nowrap transition-colors";
+            });
+
+            if(btns[status]) {
+                btns[status].className = "px-4 py-1.5 bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 rounded-lg text-xs font-bold whitespace-nowrap transition-colors";
+            }
+        }
+
+        function renderJobs() {
+            const container = document.getElementById('my-jobs-container');
+            container.innerHTML = '';
+            const t = translations[currentLang];
+
+            myJobs.forEach(job => {
+                const title = currentLang === 'hi' && job.title_hi ? job.title_hi : job.title;
+                const statusClass = job.status === 'Active' ? 'status-badge-active' : 'status-badge-closed';
+                const statusText = job.status === 'Active' ? t.status_active : t.status_closed;
+                
+                const card = document.createElement('div');
+                card.className = "bg-white/5 border border-white/10 rounded-2xl p-5 hover:bg-white/10 transition-all cursor-pointer flex flex-col justify-between h-full";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-bold text-white text-lg">${title}</h3>
+                            <p class="text-xs text-gray-400">${job.location} • ${job.salary}</p>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide ${statusClass}">${statusText}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-4">
+                        <div class="bg-black/20 rounded-lg p-2 text-center border border-white/5">
+                            <span class="block text-xl font-bold text-white">${job.applicants}</span>
+                            <span class="text-[10px] text-gray-500 uppercase">${t.stat_applicants}</span>
+                        </div>
+                        <div class="bg-black/20 rounded-lg p-2 text-center border border-white/5">
+                            <span class="block text-xl font-bold text-emerald-400">2</span>
+                            <span class="text-[10px] text-gray-500 uppercase">${t.stat_hired}</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-auto">
+                        <button onclick="switchView('candidates')" class="flex-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 py-2 rounded-lg text-xs font-bold transition-colors">${t.btn_view_applicants}</button>
+                        <button onclick="openEditJobModal(${job.id})" class="p-2 bg-white/5 hover:bg-white/10 text-gray-300 rounded-lg border border-white/10 transition-colors"><i data-lucide="edit-2" width="16"></i></button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function renderCandidates() {
+            const container = document.getElementById('candidates-container');
+            container.innerHTML = '';
+            const t = translations[currentLang];
+            
+            const filtered = currentCandidateFilter === 'All' 
+                ? candidates 
+                : candidates.filter(c => c.status === currentCandidateFilter);
+            
+            if (filtered.length === 0) {
+                 const filterText = currentCandidateFilter !== 'All' ? t[`status_${currentCandidateFilter.toLowerCase()}`] : '';
+                 container.innerHTML = `<div class="text-center text-gray-500 py-10">${currentLang === 'hi' ? 'कोई उम्मीदवार नहीं मिला।' : 'No candidates found.'}</div>`;
+                 return;
+            }
+
+            filtered.forEach(cand => {
+                let statusColor = "text-blue-400 bg-blue-500/20 border-blue-500/30";
+                if(cand.status === 'Shortlisted') statusColor = "text-emerald-400 bg-emerald-500/20 border-emerald-500/30";
+                if(cand.status === 'Rejected') statusColor = "text-red-400 bg-red-500/20 border-red-500/30";
+
+                const displayStatus = t[`status_${cand.status.toLowerCase()}`] || cand.status;
+                const displayExp = cand.exp === "Fresher" ? t.val_fresher : (cand.exp.replace("Years", t.val_years));
+
+                const el = document.createElement('div');
+                el.onclick = () => openCandidateModal(cand.id); 
+                el.className = "bg-white/5 border border-white/10 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center gap-4 hover:bg-white/10 transition-colors cursor-pointer group";
+                el.innerHTML = `
+                    <img src="${cand.img}" class="w-12 h-12 rounded-full border border-white/10 bg-gray-700">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-bold text-white group-hover:text-emerald-400 transition-colors">${cand.name}</h4>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusColor}">${displayStatus}</span>
+                        </div>
+                        <p class="text-xs text-gray-400">${t.lbl_applied_for}: <span class="text-gray-300">${cand.job}</span></p>
+                        <p class="text-xs text-gray-500 mt-1">${displayExp} • ${cand.location}</p>
+                    </div>
+                    <div class="flex gap-2 w-full sm:w-auto mt-2 sm:mt-0">
+                        <button onclick="event.stopPropagation(); openCandidateModal(${cand.id})" class="flex-1 sm:flex-none px-4 py-2 bg-white/5 hover:bg-white/20 text-gray-300 border border-white/10 rounded-lg text-xs font-medium">${t.btn_view_profile}</button>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+            lucide.createIcons();
+        }
+
+        function openCandidateModal(id) {
+            const cand = candidates.find(c => c.id === id);
+            if (!cand) return;
+            const t = translations[currentLang];
+
+            // Map Values
+            const displayStatus = t[`status_${cand.status.toLowerCase()}`] || cand.status;
+            const displayGender = cand.gender === "Male" ? t.val_male : cand.gender;
+            const displayExp = cand.exp === "Fresher" ? t.val_fresher : (cand.exp.replace("Years", t.val_years));
+
+            document.getElementById('modal-c-img').src = cand.img;
+            document.getElementById('modal-c-name').textContent = cand.name;
+            document.getElementById('modal-c-job').textContent = cand.job;
+            document.getElementById('modal-c-status').textContent = displayStatus;
+            document.getElementById('modal-c-loc').innerHTML = `<i data-lucide="map-pin" width="10"></i> ${cand.location}`;
+            
+            document.getElementById('modal-c-exp').textContent = displayExp;
+            document.getElementById('modal-c-age').textContent = cand.age + " " + t.val_years;
+            document.getElementById('modal-c-edu').textContent = cand.education;
+            document.getElementById('modal-c-gender').textContent = displayGender;
+            
+            const skillsContainer = document.getElementById('modal-c-skills');
+            skillsContainer.innerHTML = '';
+            cand.skills.forEach(skill => {
+                const badge = document.createElement('span');
+                badge.className = "text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-1 rounded-md";
+                badge.textContent = skill;
+                skillsContainer.appendChild(badge);
+            });
+
+            document.getElementById('modal-c-bio').textContent = cand.bio;
+            document.getElementById('modal-c-call').href = `tel:${cand.phone.replace(/\s/g, '')}`;
+
+            const btnShortlist = document.getElementById('modal-btn-shortlist');
+            const btnReject = document.getElementById('modal-btn-reject');
+            
+            btnShortlist.onclick = () => { updateStatus(id, 'Shortlisted'); closeCandidateModal(); };
+            btnReject.onclick = () => { updateStatus(id, 'Rejected'); closeCandidateModal(); };
+
+            document.getElementById('candidate-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeCandidateModal() {
+            document.getElementById('candidate-modal').classList.add('hidden');
+        }
+
+        function updateStatus(id, status) {
+            const cand = candidates.find(c => c.id === id);
+            if(cand) {
+                cand.status = status;
+                renderCandidates(); 
+                updateDashboardStats();
+                showToast(`Candidate marked as ${status}`);
+            }
+        }
+
+        function openPostJobModal() {
+            editingJobId = null;
+            document.getElementById('post-job-form').reset();
+            const t = translations[currentLang];
+            document.getElementById('t-modal-post-title').textContent = t.modal_post_title;
+            document.getElementById('btn-post-submit').textContent = t.btn_publish;
+            document.getElementById('post-job-modal').classList.remove('hidden');
+        }
+
+        function openEditJobModal(id) {
+            const job = myJobs.find(j => j.id === id);
+            if(!job) return;
+            const t = translations[currentLang];
+
+            editingJobId = id;
+            
+            document.getElementById('post-title').value = job.title;
+            document.getElementById('post-category').value = job.category;
+            document.getElementById('post-salary').value = job.salary;
+            document.getElementById('post-location').value = job.location;
+            document.getElementById('post-landmark').value = job.landmark || ""; 
+            document.getElementById('post-desc').value = job.description || "";
+
+            document.getElementById('t-modal-post-title').textContent = t.modal_edit_title;
+            document.getElementById('btn-post-submit').textContent = t.btn_update;
+            
+            document.getElementById('post-job-modal').classList.remove('hidden');
+        }
+
+        function closePostJobModal() {
+            document.getElementById('post-job-modal').classList.add('hidden');
+        }
+
+        function handlePostJob(e) {
+            e.preventDefault();
+            const title = document.getElementById('post-title').value;
+            const salary = document.getElementById('post-salary').value;
+            const location = document.getElementById('post-location').value;
+            const landmark = document.getElementById('post-landmark').value;
+            const category = document.getElementById('post-category').value;
+            const desc = document.getElementById('post-desc').value;
+            
+            if (editingJobId) {
+                const jobIndex = myJobs.findIndex(j => j.id === editingJobId);
+                if (jobIndex > -1) {
+                    myJobs[jobIndex].title = title;
+                    myJobs[jobIndex].title_hi = title; 
+                    myJobs[jobIndex].salary = salary;
+                    myJobs[jobIndex].location = location;
+                    myJobs[jobIndex].landmark = landmark;
+                    myJobs[jobIndex].category = category;
+                    myJobs[jobIndex].description = desc;
+                    showToast("Job Updated Successfully!");
+                }
+            } else {
+                const newJob = {
+                    id: Date.now(),
+                    title: title,
+                    title_hi: title,
+                    location: location,
+                    landmark: landmark,
+                    salary: salary,
+                    applicants: 0,
+                    status: "Active",
+                    date: "Just now",
+                    category: category,
+                    description: desc
+                };
+                myJobs.unshift(newJob);
+                showToast("Job Posted Successfully!");
+                updateDashboardStats();
+            }
+            
+            renderJobs();
+            closePostJobModal();
+            e.target.reset();
+            switchView('postings');
+        }
+
+        function saveProfileSettings() {
+            const name = document.getElementById('settings-name').value;
+            localStorage.setItem('gramin_emp_name', name);
+            document.getElementById('home-profile-name').textContent = name;
+            showToast("Company details saved!");
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "bg-[#1c1c1e] border border-emerald-500/30 text-white pl-4 pr-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform transition-all duration-300 translate-y-10 opacity-0 pointer-events-auto min-w-[250px]";
+            toast.innerHTML = `
+                <div class="bg-emerald-500/20 p-1.5 rounded-full text-emerald-400">
+                    <i data-lucide="check" width="14" height="14" stroke-width="3"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-emerald-400 uppercase tracking-wide">Success</p>
+                    <p class="text-sm font-medium text-gray-200">${message}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            requestAnimationFrame(() => toast.classList.remove('translate-y-10', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
