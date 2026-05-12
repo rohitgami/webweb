@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gramin Rozgar - Rural Job Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #050505;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .tech-card {
+            box-shadow: 
+                0 0 0 1px rgba(255, 255, 255, 0.05),
+                0 25px 50px -12px rgba(0,0,0,0.5);
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* Custom Dropdown Styling */
+        .custom-select {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            transition: all 0.2s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+        }
+        
+        .custom-select:focus {
+            background-color: rgba(0,0,0,0.8);
+            border-color: #10b981;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Ensure options have solid background in dark mode */
+        .custom-select option, select option {
+            background-color: #1c1c1e;
+            color: white;
+            padding: 12px;
+        }
+
+        /* Search Input Styling */
+        .custom-input {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            transition: all 0.2s ease;
+        }
+        .custom-input:focus {
+            background-color: rgba(0,0,0,0.8);
+            border-color: #10b981;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+        .custom-input::placeholder { color: #6b7280; }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .category-btn {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .category-btn:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.3);
+        }
+
+        .border-tech { border-color: rgba(255,255,255,0.08); }
+
+        .custom-scroll { scroll-behavior: smooth; }
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+        /* Animation classes */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; opacity: 0; }
+        .slide-up { animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
+        
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+        
+        .nav-btn { position: relative; }
+        .nav-active { color: white !important; }
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.5);
+        }
+        
+        /* Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #10b981;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #10b981;
+        }
+
+        /* --- LIGHT MODE OVERRIDES --- */
+        body.light-mode {
+            background-color: #f8fafc;
+            color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.1) 0px, transparent 50%);
+        }
+        body.light-mode .tech-card {
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 60px -15px rgba(0,0,0,0.1);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        body.light-mode .text-white { color: #0f172a !important; }
+        body.light-mode .text-gray-200 { color: #334155 !important; }
+        body.light-mode .text-gray-300 { color: #475569 !important; }
+        body.light-mode .text-gray-400 { color: #64748b !important; }
+        body.light-mode .text-gray-500 { color: #94a3b8 !important; }
+        
+        /* Glass panels light mode */
+        body.light-mode .glass-panel,
+        body.light-mode .bg-white\/5, 
+        body.light-mode .bg-white\/10,
+        body.light-mode .category-btn {
+            background-color: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+        
+        body.light-mode .bg-black\/10, body.light-mode .bg-black\/20, body.light-mode .bg-black\/30 {
+            background-color: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+        }
+        
+        body.light-mode .border-white\/5, body.light-mode .border-white\/10 {
+            border-color: #e2e8f0 !important;
+        }
+        
+        /* Inputs in light mode */
+        body.light-mode input, body.light-mode select, body.light-mode .custom-select, body.light-mode .custom-input {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+        
+        /* Fix dropdown backgrounds in light mode */
+        body.light-mode .custom-select option, body.light-mode select option {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+        }
+        
+        /* Modal specific adjustments */
+        body.light-mode #job-modal > div, body.light-mode #filter-modal > div {
+            background-color: #ffffff;
+            border-color: #e2e8f0;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body class="h-screen w-full flex flex-col p-0 sm:p-4 md:p-6 overflow-hidden relative selection:bg-emerald-500 selection:text-white">
+
+    <!-- Main Card Container -->
+    <div class="relative w-full h-full tech-card z-10 flex flex-col overflow-hidden transition-all duration-700 rounded-none sm:rounded-[32px] border border-white/10">
+        
+        <!-- HEADER (Sticky visual, outside scroll container) -->
+        <div class="flex-none flex items-center w-full h-20 px-6 md:px-10 border-b border-tech bg-black/5 backdrop-blur-xl z-40 relative">
+            <div class="flex items-center gap-3.5 cursor-pointer group" onclick="scrollToSection('home')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-black font-bold shadow-lg shadow-emerald-500/20 group-hover:shadow-emerald-500/40 transition-all duration-300">
+                    <i data-lucide="sprout" width="22" stroke-width="2.5"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-lg tracking-tight leading-none group-hover:text-emerald-400 transition-colors"><span id="t-site-name">GRAMIN</span><span class="text-emerald-500" id="t-site-suffix">ROZGAR</span></h1>
+                    <p id="t-subtitle" class="text-[11px] text-gray-500 font-medium uppercase tracking-widest mt-0.5">Connecting Villages</p>
+                </div>
+            </div>
+            
+            <div class="flex-1"></div>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center bg-white/5 rounded-full p-1.5 border border-white/5 mr-8 backdrop-blur-md">
+                <button id="nav-btn-home" onclick="scrollToSection('home')" class="nav-btn px-6 py-2 rounded-full text-xs font-semibold text-gray-400 hover:text-white transition-all nav-active">Home</button>
+                <button id="nav-btn-jobs" onclick="scrollToSection('jobs')" class="nav-btn px-6 py-2 rounded-full text-xs font-semibold text-gray-400 hover:text-white transition-all">Jobs</button>
+                <button id="nav-btn-applications" onclick="scrollToSection('applications')" class="nav-btn px-6 py-2 rounded-full text-xs font-semibold text-gray-400 hover:text-white transition-all">Applications</button>
+                <button id="nav-btn-settings" onclick="scrollToSection('settings')" class="nav-btn px-6 py-2 rounded-full text-xs font-semibold text-gray-400 hover:text-white transition-all">Settings</button>
+            </div>
+
+            <!-- Language Toggle -->
+            <div class="flex items-center gap-3 cursor-pointer select-none bg-white/5 px-3 py-1.5 rounded-full border border-white/5 hover:bg-white/10 transition-colors" onclick="toggleLanguage()">
+                <span id="label-en" class="text-xs font-bold text-emerald-400 transition-colors">EN</span>
+                <div class="w-px h-3 bg-white/20"></div>
+                <span id="label-hi" class="text-xs font-bold text-gray-500 font-['Hind'] transition-colors">हि</span>
+            </div>
+
+            <!-- Mobile Menu Trigger -->
+            <button class="ml-5 md:hidden text-gray-400 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors" onclick="toggleMobileMenu()">
+                <i data-lucide="menu" width="24"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-[#151515] z-50 border-b border-tech p-4 flex flex-col gap-2 md:hidden animate-in slide-in-from-top-5 shadow-2xl">
+            <button onclick="scrollToSection('home'); toggleMobileMenu()" class="text-left p-4 rounded-xl hover:bg-white/5 text-gray-300 font-medium flex items-center gap-3"><i data-lucide="home" width="18"></i> <span id="mob-nav-home">Home</span></button>
+            <button onclick="scrollToSection('jobs'); toggleMobileMenu()" class="text-left p-4 rounded-xl hover:bg-white/5 text-gray-300 font-medium flex items-center gap-3"><i data-lucide="briefcase" width="18"></i> <span id="mob-nav-jobs">Jobs</span></button>
+            <button onclick="scrollToSection('applications'); toggleMobileMenu()" class="text-left p-4 rounded-xl hover:bg-white/5 text-gray-300 font-medium flex items-center gap-3"><i data-lucide="file-text" width="18"></i> <span id="mob-nav-apps">Applications</span></button>
+            <button onclick="scrollToSection('settings'); toggleMobileMenu()" class="text-left p-4 rounded-xl hover:bg-white/5 text-gray-300 font-medium flex items-center gap-3"><i data-lucide="settings" width="18"></i> <span id="mob-nav-settings">Settings</span></button>
+        </div>
+
+        <!-- MAIN SCROLLABLE AREA -->
+        <div id="main-scroll-container" class="flex-1 overflow-y-auto custom-scroll relative scroll-smooth bg-[#0a0a0a]/50">
+            
+            <!-- ================= SECTION: HOME ================= -->
+            <section id="home" class="min-h-full p-4 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 relative max-w-[1440px] mx-auto w-full">
+                
+                <!-- Background ambient light specifically for home -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[500px] bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+                <!-- Left Column -->
+                <div class="md:col-span-7 flex flex-col justify-center gap-8 slide-up" style="animation-delay: 0.1s;">
+                    <div class="md:pr-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold uppercase tracking-wider mb-6">
+                            <span class="relative flex h-2 w-2">
+                              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            <span id="t-live-badge">Live Jobs Available</span>
+                        </div>
+                        <h2 class="text-4xl md:text-6xl font-bold text-white mb-4 leading-[1.1] tracking-tight">
+                            <span id="t-hero-1">Find Work</span> <br/>
+                            <span id="t-hero-2" class="text-gray-500 font-medium">Near Your Village</span>
+                        </h2>
+                        
+                        <!-- Search Box with Location -->
+                        <div class="bg-white/5 border border-white/10 p-4 rounded-3xl flex flex-col gap-4 mt-8 shadow-2xl shadow-black/50 backdrop-blur-md">
+                            <!-- Top Row: Search & Category -->
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <div class="relative flex-[2] bg-white/5 rounded-xl border border-white/5">
+                                    <i data-lucide="search" width="18" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"></i>
+                                    <input type="text" id="job-search" placeholder="Search job title..." class="w-full bg-transparent border-none text-white placeholder-gray-500 pl-11 pr-4 py-3 focus:outline-none text-sm font-medium h-full rounded-xl">
+                                </div>
+                                <div class="relative flex-1 bg-white/5 rounded-xl border border-white/5">
+                                    <select id="home-job-category" class="custom-select w-full bg-transparent border-none text-gray-300 py-3 pl-3 pr-8 focus:outline-none text-sm font-medium cursor-pointer appearance-none h-full rounded-xl">
+                                        <option value="" selected id="opt-all-cat">All Categories</option>
+                                        <option value="agriculture" id="opt-agri">Agriculture</option>
+                                        <option value="construction" id="opt-labor">Labor</option>
+                                        <option value="driver" id="opt-driver">Driver</option>
+                                        <option value="logistics" id="opt-logistics">Logistics</option>
+                                        <option value="electrician" id="opt-elec">Electrician</option>
+                                        <option value="dairy" id="opt-dairy">Dairy</option>
+                                        <option value="security" id="opt-sec">Security</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" width="14" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Row: Location -->
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <div class="relative flex-1 bg-white/5 rounded-xl border border-white/5">
+                                    <select id="state-select" class="custom-select w-full bg-transparent border-none text-gray-300 py-3 pl-3 pr-8 focus:outline-none text-sm font-medium cursor-pointer appearance-none h-full rounded-xl" onchange="populateCities()">
+                                        <option value="" disabled selected id="opt-state">Select State</option>
+                                        <!-- Populated via JS -->
+                                    </select>
+                                    <i data-lucide="map" width="14" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></i>
+                                </div>
+                                <div class="relative flex-1 bg-white/5 rounded-xl border border-white/5">
+                                    <select id="city-select" class="custom-select w-full bg-transparent border-none text-gray-300 py-3 pl-3 pr-8 focus:outline-none text-sm font-medium cursor-pointer appearance-none h-full rounded-xl" disabled>
+                                        <option value="" disabled selected id="opt-city">District/City</option>
+                                        <!-- Populated via JS -->
+                                    </select>
+                                    <i data-lucide="map-pin" width="14" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none"></i>
+                                </div>
+                                <button onclick="performSearch()" class="bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+                                    <span id="t-search-btn">Search</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 mt-4 overflow-x-auto pb-2 no-scrollbar">
+                            <span class="text-xs text-gray-500 font-medium whitespace-nowrap" id="t-popular-lbl">Popular:</span>
+                            <button onclick="document.getElementById('job-search').value='Driver'; performSearch()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-gray-400 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap" id="t-pop-1">#Driver</button>
+                            <button onclick="document.getElementById('job-search').value='Electrician'; performSearch()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-gray-400 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap" id="t-pop-2">#Electrician</button>
+                            <button onclick="document.getElementById('job-search').value='Farm'; performSearch()" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-xs text-gray-400 hover:text-white hover:bg-white/10 transition-colors whitespace-nowrap" id="t-pop-3">#Agriculture</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Stats & Promo) -->
+                <div class="md:col-span-5 flex flex-col gap-6 slide-up" style="animation-delay: 0.2s;">
+                    <!-- User Profile & Stats Card -->
+                    <div onclick="scrollToSection('settings')" class="glass-panel p-6 rounded-3xl cursor-pointer group hover:border-white/20 transition-all">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="relative">
+                                <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 p-0.5">
+                                    <img id="home-profile-img" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Raju" alt="Profile" class="w-full h-full rounded-full object-cover bg-black">
+                                </div>
+                                <div class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 rounded-full border-2 border-[#1e2320]"></div>
+                            </div>
+                            <div>
+                                <div id="t-welcome" class="text-xs text-gray-400 font-medium">Good Afternoon,</div>
+                                <div class="text-xl font-bold text-white" id="home-profile-name">Raju Kumar</div>
+                            </div>
+                            <div class="ml-auto bg-white/5 p-2 rounded-full group-hover:bg-white/10 transition-colors">
+                                <i data-lucide="chevron-right" class="text-gray-400" width="20"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-black/20 p-4 rounded-2xl border border-white/5">
+                                <div class="text-emerald-400 mb-1"><i data-lucide="clipboard-list" width="20"></i></div>
+                                <div id="t-active" class="text-2xl font-bold text-white mb-0.5">0</div>
+                                <div id="t-apps" class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Active Apps</div>
+                            </div>
+                            <div class="bg-black/20 p-4 rounded-2xl border border-white/5">
+                                <div class="text-blue-400 mb-1"><i data-lucide="bell" width="20"></i></div>
+                                <div class="text-2xl font-bold text-white mb-0.5">2</div>
+                                <div class="text-[10px] text-gray-500 uppercase font-bold tracking-wider" id="t-alerts">New Alerts</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div onclick="performSearch('agriculture')" class="category-btn rounded-2xl p-4 flex flex-col items-center justify-center gap-3 cursor-pointer group">
+                            <i data-lucide="tractor" class="text-gray-400 group-hover:text-emerald-400 transition-colors" width="24"></i>
+                            <span id="t-cat-1" class="text-xs font-semibold text-gray-400 group-hover:text-white text-center">Agri-Tech</span>
+                        </div>
+                        <div onclick="performSearch('construction')" class="category-btn rounded-2xl p-4 flex flex-col items-center justify-center gap-3 cursor-pointer group">
+                            <i data-lucide="hard-hat" class="text-gray-400 group-hover:text-orange-400 transition-colors" width="24"></i>
+                            <span id="t-cat-2" class="text-xs font-semibold text-gray-400 group-hover:text-white text-center">Labor</span>
+                        </div>
+                        <div onclick="performSearch('logistics')" class="category-btn rounded-2xl p-4 flex flex-col items-center justify-center gap-3 cursor-pointer group">
+                            <i data-lucide="truck" class="text-gray-400 group-hover:text-blue-400 transition-colors" width="24"></i>
+                            <span id="t-cat-3" class="text-xs font-semibold text-gray-400 group-hover:text-white text-center">Logistics</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION: JOBS ================= -->
+            <section id="jobs" class="min-h-screen p-4 md:p-8 flex flex-col gap-8 border-t border-tech bg-black/10 max-w-[1440px] mx-auto w-full">
+                <div class="flex items-end justify-between sticky top-0 bg-[#0a0a0a]/95 backdrop-blur-xl z-30 py-4 -mx-4 px-4 md:-mx-8 md:px-8 border-b border-white/5">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white flex items-center gap-3">
+                            <span class="bg-emerald-500/10 text-emerald-500 p-2 rounded-lg"><i data-lucide="briefcase" width="24"></i></span> 
+                            <span id="t-jobs-header">Jobs</span>
+                        </h2>
+                        <p class="text-xs text-gray-500 mt-1 ml-1" id="t-jobs-sub">Opportunities matched for you</p>
+                    </div>
+                    <div class="flex gap-2">
+                         <button onclick="openFilterModal()" class="text-xs bg-white/5 px-4 py-2 rounded-lg text-gray-300 border border-white/10 hover:bg-white/10 transition-colors flex items-center gap-2 font-medium">
+                            <i data-lucide="filter" width="14"></i> <span id="t-filter-btn">Filter</span>
+                         </button>
+                         <button id="t-reset-btn" class="text-xs bg-white/5 px-4 py-2 rounded-lg text-gray-400 border border-white/10 hover:bg-white/10 hover:text-white transition-colors" onclick="resetFilters()">Reset</button>
+                    </div>
+                </div>
+                
+                <!-- Job List -->
+                <div id="jobs-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 pb-20">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- ================= SECTION: APPLICATIONS ================= -->
+            <section id="applications" class="min-h-screen p-4 md:p-8 flex flex-col gap-8 border-t border-tech max-w-[1440px] mx-auto w-full">
+                <div class="flex items-center gap-3">
+                    <span class="bg-blue-500/10 text-blue-500 p-2 rounded-lg"><i data-lucide="clipboard-list" width="24"></i></span>
+                    <h2 class="text-3xl font-bold text-white" id="t-apps-header">Applications</h2>
+                </div>
+                
+                <!-- Dynamic Applications Container -->
+                <div id="applications-container" class="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-5 pb-20">
+                    <!-- Populated by JS -->
+                    <div class="col-span-full flex flex-col items-center justify-center py-20 opacity-50">
+                        <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4">
+                            <i data-lucide="loader" class="animate-spin text-gray-500"></i>
+                        </div>
+                        <p class="text-gray-500">Loading your history...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= SECTION: SETTINGS ================= -->
+            <section id="settings" class="min-h-screen p-4 md:p-8 flex flex-col gap-8 border-t border-tech bg-black/10 max-w-[1440px] mx-auto w-full">
+                <div class="flex items-center gap-3">
+                    <span class="bg-purple-500/10 text-purple-500 p-2 rounded-lg"><i data-lucide="settings" width="24"></i></span>
+                    <h2 class="text-3xl font-bold text-white" id="t-settings-header">Settings</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full pb-20">
+                    <!-- Profile Column -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- Profile Card -->
+                        <div class="glass-panel rounded-3xl p-6 md:p-8">
+                            <div class="flex items-center justify-between mb-8">
+                                <h3 id="t-pinfo-header" class="text-xl font-bold text-white">Profile Details</h3>
+                                <button id="t-save-btn" onclick="saveProfileSettings()" class="text-xs bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-bold shadow-lg shadow-emerald-900/20 transition-all">Save Changes</button>
+                            </div>
+                            
+                            <div class="flex flex-col md:flex-row gap-8 items-start">
+                                <!-- Avatar -->
+                                <div class="flex flex-col items-center gap-3 mx-auto md:mx-0">
+                                    <div class="w-28 h-28 rounded-full bg-gray-800 p-1 border border-white/10 relative group cursor-pointer" onclick="document.getElementById('profile-upload').click()">
+                                         <img id="settings-profile-img" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Raju" alt="Profile" class="w-full h-full rounded-full object-cover">
+                                         <div class="absolute inset-0 bg-black/60 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-[2px]">
+                                             <i data-lucide="camera" class="text-white" width="28"></i>
+                                         </div>
+                                    </div>
+                                    <input type="file" id="profile-upload" accept="image/*" class="hidden" onchange="handleProfileUpload(this)">
+                                    <span id="t-tap-change" class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Edit Photo</span>
+                                </div>
+
+                                <!-- Fields -->
+                                <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
+                                    <div class="space-y-2">
+                                        <label id="t-lbl-name" class="text-xs text-gray-400 font-medium ml-1">Full Name</label>
+                                        <div class="relative">
+                                            <i data-lucide="user" width="16" class="absolute left-4 top-3.5 text-gray-500"></i>
+                                            <input type="text" id="settings-name" class="w-full bg-black/20 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white focus:border-emerald-500 outline-none transition-colors">
+                                        </div>
+                                    </div>
+                                     <div class="space-y-2">
+                                        <label id="t-lbl-phone" class="text-xs text-gray-400 font-medium ml-1">Phone Number</label>
+                                        <div class="relative">
+                                            <i data-lucide="phone" width="16" class="absolute left-4 top-3.5 text-gray-500"></i>
+                                            <input type="text" id="settings-phone" class="w-full bg-black/20 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white focus:border-emerald-500 outline-none transition-colors">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label id="t-lbl-loc" class="text-xs text-gray-400 font-medium ml-1">Location</label>
+                                        <div class="relative">
+                                            <i data-lucide="map-pin" width="16" class="absolute left-4 top-3.5 text-gray-500"></i>
+                                            <input type="text" id="settings-location" class="w-full bg-black/20 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white focus:border-emerald-500 outline-none transition-colors">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label id="t-lbl-skills" class="text-xs text-gray-400 font-medium ml-1">Skills</label>
+                                        <div class="relative">
+                                            <i data-lucide="award" width="16" class="absolute left-4 top-3.5 text-gray-500"></i>
+                                            <input type="text" id="settings-skills" class="w-full bg-black/20 border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white focus:border-emerald-500 outline-none transition-colors">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Logout Button -->
+                        <button class="w-full glass-panel border-red-500/20 text-red-400 font-bold py-4 rounded-2xl hover:bg-red-500/10 hover:border-red-500/40 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="log-out" width="18"></i> <span id="t-logout">Sign Out</span>
+                        </button>
+                    </div>
+
+                    <!-- Sidebar Column -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <!-- Documents -->
+                        <div class="glass-panel rounded-3xl p-6">
+                            <h3 id="t-docs-header" class="text-lg font-bold text-white mb-5">Documents</h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3.5 bg-white/5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors cursor-pointer group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg group-hover:bg-emerald-500/20"><i data-lucide="file-check" width="18"></i></div>
+                                        <div>
+                                            <p id="t-doc1" class="text-sm text-white font-medium">Aadhar Card</p>
+                                            <p id="t-doc1-status" class="text-[10px] text-emerald-400 font-bold">Verified</p>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="chevron-right" width="16" class="text-gray-600 group-hover:text-white"></i>
+                                </div>
+                                <div class="flex items-center justify-between p-3.5 bg-white/5 rounded-xl border border-white/5 hover:bg-white/10 transition-colors cursor-pointer group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2 bg-blue-500/10 text-blue-400 rounded-lg group-hover:bg-blue-500/20"><i data-lucide="file-text" width="18"></i></div>
+                                        <div>
+                                            <p id="t-doc2" class="text-sm text-white font-medium">Resume / CV</p>
+                                            <p id="t-doc2-status" class="text-[10px] text-gray-400">Updated 2d ago</p>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="chevron-right" width="16" class="text-gray-600 group-hover:text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preferences -->
+                        <div class="glass-panel rounded-3xl p-6">
+                            <h3 id="t-pref-header" class="text-lg font-bold text-white mb-5">Preferences</h3>
+                            <div class="space-y-5">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p id="t-pref-sms" class="text-sm text-white font-medium">Job Alerts</p>
+                                        <p id="t-pref-sms-sub" class="text-[10px] text-gray-500">Get notified via SMS</p>
+                                    </div>
+                                    <div class="relative inline-block w-11 h-6 transition duration-200 ease-in-out">
+                                        <input type="checkbox" id="toggle1" onchange="savePreferences()" class="peer absolute w-11 h-6 opacity-0 z-10 cursor-pointer" checked/>
+                                        <div class="block w-11 h-6 bg-gray-700 rounded-full peer-checked:bg-emerald-500 transition-colors"></div>
+                                        <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform peer-checked:translate-x-5"></div>
+                                    </div>
+                                </div>
+                                <div class="h-px bg-white/5"></div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p id="t-pref-wa" class="text-sm text-white font-medium">WhatsApp</p>
+                                        <p id="t-pref-wa-sub" class="text-[10px] text-gray-500">Application updates</p>
+                                    </div>
+                                    <div class="relative inline-block w-11 h-6 transition duration-200 ease-in-out">
+                                        <input type="checkbox" id="toggle2" onchange="savePreferences()" class="peer absolute w-11 h-6 opacity-0 z-10 cursor-pointer" checked/>
+                                        <div class="block w-11 h-6 bg-gray-700 rounded-full peer-checked:bg-emerald-500 transition-colors"></div>
+                                        <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform peer-checked:translate-x-5"></div>
+                                    </div>
+                                </div>
+                                <div class="h-px bg-white/5"></div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="moon" width="16" id="theme-icon" class="text-purple-400"></i>
+                                        <p class="text-sm text-white font-medium" id="theme-label">Dark Mode</p>
+                                    </div>
+                                    <div class="relative inline-block w-11 h-6 transition duration-200 ease-in-out">
+                                        <input type="checkbox" id="theme-toggle" onchange="toggleTheme()" class="peer absolute w-11 h-6 opacity-0 z-10 cursor-pointer" checked/>
+                                        <div class="block w-11 h-6 bg-gray-700 rounded-full peer-checked:bg-purple-600 transition-colors"></div>
+                                        <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform peer-checked:translate-x-5"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <div class="py-8 text-center text-xs text-gray-600 uppercase tracking-widest font-bold">
+                <span id="t-foot-1">Skill India Partner</span> • <span id="t-foot-2">Verified Jobs</span> • <span class="text-emerald-600" id="t-online">Online</span>
+            </div>
+
+        </div>
+
+        <!-- JOB DETAILS MODAL -->
+        <div id="job-modal" class="hidden absolute inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4 animate-in fade-in duration-200">
+            <div class="bg-[#1c1c1e] border-t sm:border border-white/10 w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl relative flex flex-col max-h-[85vh] slide-up">
+                
+                <div class="sticky top-0 bg-[#1c1c1e] z-10 px-6 py-4 border-b border-white/5 flex items-center justify-between rounded-t-3xl">
+                    <h3 class="text-sm font-bold text-gray-400 uppercase tracking-widest" id="t-modal-title-main">Job Details</h3>
+                    <button onclick="closeJobModal()" class="p-2 bg-white/5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors">
+                        <i data-lucide="x" width="20"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 overflow-y-auto custom-scroll">
+                    <!-- Header -->
+                    <div class="flex items-start gap-5 mb-8">
+                        <div id="modal-icon-container" class="w-16 h-16 rounded-2xl flex-shrink-0 flex items-center justify-center shadow-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <!-- Icon -->
+                        </div>
+                        <div>
+                            <h2 id="modal-title" class="text-2xl font-bold text-white leading-tight mb-1">Job Title</h2>
+                            <p id="modal-company" class="text-base text-gray-400 font-medium">Company Name</p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span id="modal-type" class="text-[10px] px-2.5 py-1 rounded-md border border-white/10 bg-white/5 text-gray-300 font-bold uppercase tracking-wide">Full Time</span>
+                                <span id="modal-category" class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-md border border-emerald-500/20 uppercase tracking-wide font-bold">Category</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5 flex items-center gap-3">
+                            <div class="bg-black/30 p-2 rounded-lg text-gray-400"><i data-lucide="map-pin" width="18"></i></div>
+                            <div>
+                                <p id="t-modal-lbl-loc" class="text-[10px] text-gray-500 uppercase font-bold">Location</p>
+                                <p id="modal-location" class="text-sm text-white font-medium truncate">Location</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-xl border border-white/5 flex items-center gap-3">
+                            <div class="bg-black/30 p-2 rounded-lg text-yellow-400"><i data-lucide="indian-rupee" width="18"></i></div>
+                            <div>
+                                <p id="t-modal-lbl-salary" class="text-[10px] text-gray-500 uppercase font-bold">Salary</p>
+                                <p id="modal-salary" class="text-sm text-white font-medium">Salary</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Req Grid -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-8">
+                        <div class="bg-white/5 p-3 rounded-xl text-center border border-white/5">
+                            <p id="t-modal-lbl-exp" class="text-[10px] text-gray-500 uppercase mb-1">Exp</p>
+                            <p id="modal-experience" class="text-xs font-bold text-white">Freshers</p>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-xl text-center border border-white/5">
+                            <p id="t-modal-lbl-edu" class="text-[10px] text-gray-500 uppercase mb-1">Edu</p>
+                            <p id="modal-education" class="text-xs font-bold text-white">10th</p>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-xl text-center border border-white/5">
+                            <p id="t-modal-lbl-gender" class="text-[10px] text-gray-500 uppercase mb-1">Gender</p>
+                            <p id="modal-gender" class="text-xs font-bold text-white">Male</p>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-xl text-center border border-white/5">
+                            <p id="t-modal-lbl-shift" class="text-[10px] text-gray-500 uppercase mb-1">Shift</p>
+                            <p id="modal-timing" class="text-xs font-bold text-white">Day</p>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="bg-white/5 border border-white/5 rounded-xl p-5 mb-24">
+                        <h4 class="text-xs font-bold text-gray-300 mb-3 uppercase tracking-wide flex items-center gap-2">
+                            <i data-lucide="file-text" width="14" class="text-emerald-500"></i> <span id="t-modal-header-desc">Job Description</span>
+                        </h4>
+                        <p id="modal-desc" class="text-sm text-gray-400 leading-relaxed">...</p>
+                    </div>
+                </div>
+
+                <!-- Footer Actions -->
+                <div class="absolute bottom-0 w-full p-4 bg-[#1c1c1e]/90 backdrop-blur-md border-t border-white/5 flex gap-3 rounded-b-3xl">
+                    <a href="#" id="call-btn" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+                        <span id="t-modal-btn-call">Call Now</span> <i data-lucide="phone-call" width="18"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILTER MODAL -->
+        <div id="filter-modal" class="hidden absolute inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+            <div class="bg-[#1c1c1e] border border-white/10 w-full max-w-sm rounded-3xl shadow-2xl relative flex flex-col p-6 slide-up">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="filter" class="text-emerald-400" width="18"></i> <span id="t-filter-header">Filter Jobs</span></h3>
+                    <button onclick="closeFilterModal()" class="text-gray-400 hover:text-white transition-colors"><i data-lucide="x" width="20"></i></button>
+                </div>
+                
+                <div class="space-y-5">
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-2 font-medium uppercase tracking-wide" id="t-filter-role">Job Role</label>
+                        <select id="filter-title" class="w-full custom-select rounded-xl px-4 py-3 text-sm text-white focus:border-emerald-500 outline-none">
+                            <option value="all" id="opt-all-roles">All Roles</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-2 font-medium uppercase tracking-wide" id="t-filter-loc">Location</label>
+                        <select id="filter-location" class="w-full custom-select rounded-xl px-4 py-3 text-sm text-white focus:border-emerald-500 outline-none">
+                            <option value="all" id="opt-all-locs">All Locations</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex gap-3">
+                    <button onclick="resetFilters(); closeFilterModal()" class="flex-1 bg-white/5 hover:bg-white/10 text-gray-300 py-3 rounded-xl text-sm font-bold border border-white/5" id="t-filter-reset">Reset</button>
+                    <button onclick="applyFilters()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl text-sm font-bold shadow-lg shadow-emerald-900/20" id="t-filter-apply">Apply</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div id="toast-container" class="fixed bottom-6 right-6 z-[60] flex flex-col gap-3 pointer-events-none"></div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        let currentLang = localStorage.getItem('gramin_lang') || 'en';
+        let currentDisplayedJobs = [];
+        const applicationsKey = 'gramin_applications_v1';
+        let myApplications = JSON.parse(localStorage.getItem(applicationsKey)) || [];
+
+        // Mock Data with Hindi Support
+        const jobsData = [
+            { id: 1, title: "Tractor Driver", title_hi: "ट्रैक्टर ड्राइवर", company: "Sharma Farms", company_hi: "शर्मा फार्म्स", type: "Full Time", category: "driver", location: "Pune, Maharashtra", location_hi: "पुणे, महाराष्ट्र", salary: "₹18,000 - ₹22,000", mobile: "+91 98230 12345", icon: "tractor", color: "blue", experience: "1-3 Yrs", education: "8th Pass", gender: "Male", timing: "Day" },
+            { id: 2, title: "Site Supervisor", title_hi: "साइट सुपरवाइजर", company: "BuildCon Ltd", company_hi: "बिल्डकॉन", type: "Contract", category: "construction", location: "Nashik, Maharashtra", location_hi: "नासिक, महाराष्ट्र", salary: "₹25k - ₹30k", mobile: "+91 99220 67890", icon: "hard-hat", color: "orange", experience: "2+ Yrs", education: "12th", gender: "Male", timing: "Day" },
+            { id: 3, title: "Farm Assistant", title_hi: "खेत सहायक", company: "Green Field Co", company_hi: "ग्रीन फील्ड", type: "Part Time", category: "agriculture", location: "Nagpur, Maharashtra", location_hi: "नागपुर, महाराष्ट्र", salary: "₹12k - ₹15k", mobile: "+91 93710 54321", icon: "sprout", color: "green", experience: "Fresher", education: "None", gender: "Any", timing: "Morning" },
+            { id: 4, title: "Delivery Partner", title_hi: "डिलीवरी पार्टनर", company: "FastLogistics", company_hi: "फास्ट लॉजिस्टिक्स", type: "Full Time", category: "logistics", location: "Mumbai, Maharashtra", location_hi: "मुंबई, महाराष्ट्र", salary: "₹20k - ₹25k", mobile: "+91 98670 11223", icon: "truck", color: "purple", experience: "0-1 Yr", education: "10th", gender: "Male", timing: "Flexi" },
+            { id: 5, title: "Electrician", title_hi: "बिजली मिस्त्री", company: "PowerGrid Local", company_hi: "पावरग्रिड", type: "Contract", category: "electrician", location: "Pune, Maharashtra", location_hi: "पुणे, महाराष्ट्र", salary: "₹15k - ₹20k", mobile: "+91 94220 33445", icon: "zap", color: "yellow", experience: "1 Yr", education: "ITI", gender: "Male", timing: "Day" },
+            { id: 6, title: "Security Guard", title_hi: "सुरक्षा गार्ड", company: "SafeSec", company_hi: "सेफसेक", type: "Full Time", category: "security", location: "Delhi", location_hi: "दिल्ली", salary: "₹15k - ₹18k", mobile: "+91 98110 55667", icon: "shield", color: "gray", experience: "Fresher", education: "10th", gender: "Male", timing: "Night" }
+        ];
+
+        // India Locations Data
+        const indiaLocations = {
+            "Andaman and Nicobar Islands": ["Nicobar", "North and Middle Andaman", "South Andaman"],
+            "Andhra Pradesh": ["Anantapur", "Chittoor", "East Godavari", "Guntur", "Krishna", "Kurnool", "Prakasam", "Srikakulam", "Sri Potti Sriramulu Nellore", "Visakhapatnam", "Vizianagaram", "West Godavari", "YSR Kadapa"],
+            "Arunachal Pradesh": ["Tawang", "West Kameng", "East Kameng", "Papum Pare", "Kurung Kumey", "Kra Daadi", "Lower Subansiri", "Upper Subansiri", "West Siang", "East Siang", "Siang", "Upper Siang", "Lower Siang", "Lower Dibang Valley", "Dibang Valley", "Anjaw", "Lohit", "Namsai", "Changlang", "Tirap", "Longding"],
+            "Assam": ["Baksa", "Barpeta", "Biswanath", "Bongaigaon", "Cachar", "Charaideo", "Chirang", "Darrang", "Dhemaji", "Dhubri", "Dibrugarh", "Dima Hasao", "Goalpara", "Golaghat", "Hailakandi", "Hojai", "Jorhat", "Kamrup Metropolitan", "Kamrup", "Karbi Anglong", "Karimganj", "Kokrajhar", "Lakhimpur", "Majuli", "Morigaon", "Nagaon", "Nalbari", "Sivasagar", "Sonitpur", "South Salmara-Mankachar", "Tinsukia", "Udalguri", "West Karbi Anglong"],
+            "Bihar": ["Araria", "Arwal", "Aurangabad", "Banka", "Begusarai", "Bhagalpur", "Bhojpur", "Buxar", "Darbhanga", "East Champaran", "Gaya", "Gopalganj", "Jamui", "Jehanabad", "Kaimur", "Katihar", "Khagaria", "Kishanganj", "Lakhisarai", "Madhepura", "Madhubani", "Munger", "Muzaffarpur", "Nalanda", "Nawada", "Patna", "Purnia", "Rohtas", "Saharsa", "Samastipur", "Saran", "Sheikhpura", "Sheohar", "Sitamarhi", "Siwan", "Supaul", "Vaishali", "West Champaran"],
+            "Chandigarh": ["Chandigarh"],
+            "Chhattisgarh": ["Balod", "Baloda Bazar", "Balrampur", "Bastar", "Bemetara", "Bijapur", "Bilaspur", "Dantewada", "Dhamtari", "Durg", "Gariaband", "Janjgir-Champa", "Jashpur", "Kabirdham", "Kanker", "Kondagaon", "Korba", "Koriya", "Mahasamund", "Mungeli", "Narayanpur", "Raigarh", "Raipur", "Rajnandgaon", "Sukma", "Surajpur", "Surguja"],
+            "Dadra and Nagar Haveli and Daman and Diu": ["Dadra and Nagar Haveli", "Daman", "Diu"],
+            "Delhi": ["Central Delhi", "East Delhi", "New Delhi", "North Delhi", "North East Delhi", "North West Delhi", "Shahdara", "South Delhi", "South East Delhi", "South West Delhi", "West Delhi"],
+            "Goa": ["North Goa", "South Goa"],
+            "Gujarat": ["Ahmedabad", "Amreli", "Anand", "Aravalli", "Banaskantha", "Bharuch", "Bhavnagar", "Botad", "Chhota Udaipur", "Dahod", "Dang", "Devbhoomi Dwarka", "Gandhinagar", "Gir Somnath", "Jamnagar", "Junagadh", "Kheda", "Kutch", "Mahisagar", "Mehsana", "Morbi", "Narmada", "Navsari", "Panchmahal", "Patan", "Porbandar", "Rajkot", "Sabarkantha", "Surat", "Surendranagar", "Tapi", "Vadodara", "Valsad"],
+            "Haryana": ["Ambala", "Bhiwani", "Charkhi Dadri", "Faridabad", "Fatehabad", "Gurugram", "Hisar", "Jhajjar", "Jind", "Kaithal", "Karnal", "Kurukshetra", "Mahendragarh", "Nuh", "Palwal", "Panchkula", "Panipat", "Rewari", "Rohtak", "Sirsa", "Sonipat", "Yamunanagar"],
+            "Himachal Pradesh": ["Bilaspur", "Chamba", "Hamirpur", "Kangra", "Kinnaur", "Kullu", "Lahaul and Spiti", "Mandi", "Shimla", "Sirmaur", "Solan", "Una"],
+            "Jammu and Kashmir": ["Anantnag", "Bandipora", "Baramulla", "Budgam", "Doda", "Ganderbal", "Jammu", "Kathua", "Kishtwar", "Kulgam", "Kupwara", "Poonch", "Pulwama", "Rajouri", "Ramban", "Reasi", "Samba", "Shopian", "Srinagar", "Udhampur"],
+            "Jharkhand": ["Bokaro", "Chatra", "Deoghar", "Dhanbad", "Dumka", "East Singhbhum", "Garhwa", "Giridih", "Godda", "Gumla", "Hazaribagh", "Jamtara", "Khunti", "Koderma", "Latehar", "Lohardaga", "Pakur", "Palamu", "Ramgarh", "Ranchi", "Sahibganj", "Seraikela Kharsawan", "Simdega", "West Singhbhum"],
+            "Karnataka": ["Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural", "Bengaluru Urban", "Bidar", "Chamarajanagar", "Chikkaballapura", "Chikkamagaluru", "Chitradurga", "Dakshina Kannada", "Davangere", "Dharwad", "Gadag", "Hassan", "Haveri", "Kalaburagi", "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru", "Raichur", "Ramanagara", "Shivamogga", "Tumakuru", "Udupi", "Uttara Kannada", "Vijayapura", "Yadgir"],
+            "Kerala": ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"],
+            "Madhya Pradesh": ["Agar Malwa", "Alirajpur", "Anuppur", "Ashoknagar", "Balaghat", "Barwani", "Betul", "Bhind", "Bhopal", "Burhanpur", "Chhatarpur", "Chhindwara", "Damoh", "Datia", "Dewas", "Dhar", "Dindori", "Guna", "Gwalior", "Harda", "Hoshangabad", "Indore", "Jabalpur", "Jhabua", "Katni", "Khandwa", "Khargone", "Mandla", "Mandsaur", "Morena", "Narsinghpur", "Neemuch", "Panna", "Raisen", "Rajgarh", "Ratlam", "Rewa", "Sagar", "Satna", "Sehore", "Seoni", "Shahdol", "Shajapur", "Sheopur", "Shivpuri", "Sidhi", "Singrauli", "Tikamgarh", "Ujjain", "Umaria", "Vidisha"],
+            "Maharashtra": ["Ahmednagar", "Akola", "Amravati", "Aurangabad", "Beed", "Bhandara", "Buldhana", "Chandrapur", "Dhule", "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur", "Mumbai City", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar", "Nashik", "Osmanabad", "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"],
+            "Manipur": ["Bishnupur", "Chandel", "Churachandpur", "Imphal East", "Imphal West", "Jiribam", "Kakching", "Kamjong", "Kangpokpi", "Noney", "Pherzawl", "Senapati", "Tamenglong", "Tengnoupal", "Thoubal", "Ukhrul"],
+            "Meghalaya": ["East Garo Hills", "East Jaintia Hills", "East Khasi Hills", "North Garo Hills", "Ri Bhoi", "South Garo Hills", "South West Garo Hills", "South West Khasi Hills", "West Garo Hills", "West Jaintia Hills", "West Khasi Hills"],
+            "Mizoram": ["Aizawl", "Champhai", "Hnahthial", "Khawzawl", "Kolasib", "Lawngtlai", "Lunglei", "Mamit", "Saiha", "Saitual", "Serchhip"],
+            "Nagaland": ["Dimapur", "Kiphire", "Kohima", "Longleng", "Mokokchung", "Mon", "Peren", "Phek", "Tuensang", "Wokha", "Zunheboto"],
+            "Odisha": ["Angul", "Balangir", "Balasore", "Bargarh", "Bhadrak", "Boudh", "Cuttack", "Deogarh", "Dhenkanal", "Gajapati", "Ganjam", "Jagatsinghpur", "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal", "Kendrapara", "Kendujhar", "Khordha", "Koraput", "Malkangiri", "Mayurbhanj", "Nabarangpur", "Nayagarh", "Nuapada", "Puri", "Rayagada", "Sambalpur", "Subarnapur", "Sundargarh"],
+            "Puducherry": ["Karaikal", "Mahe", "Puducherry", "Yanam"],
+            "Punjab": ["Amritsar", "Barnala", "Bathinda", "Faridkot", "Fatehgarh Sahib", "Fazilka", "Ferozepur", "Gurdaspur", "Hoshiarpur", "Jalandhar", "Kapurthala", "Ludhiana", "Mansa", "Moga", "Muktsar", "Pathankot", "Patiala", "Rupnagar", "Sahibzada Ajit Singh Nagar", "Sangrur", "Shahid Bhagat Singh Nagar", "Sri Muktsar Sahib", "Tarn Taran"],
+            "Rajasthan": ["Ajmer", "Alwar", "Banswara", "Baran", "Barmer", "Bharatpur", "Bhilwara", "Bikaner", "Bundi", "Chittorgarh", "Churu", "Dausa", "Dholpur", "Dungarpur", "Hanumangarh", "Jaipur", "Jaisalmer", "Jalore", "Jhalawar", "Jhunjhunu", "Jodhpur", "Karauli", "Kota", "Nagaur", "Pali", "Pratapgarh", "Rajsamand", "Sawai Madhopur", "Sikar", "Sirohi", "Sri Ganganagar", "Tonk", "Udaipur"],
+            "Sikkim": ["East Sikkim", "North Sikkim", "South Sikkim", "West Sikkim"],
+            "Tamil Nadu": ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"],
+            "Telangana": ["Adilabad", "Bhadradri Kothagudem", "Hyderabad", "Jagtial", "Jangaon", "Jayashankar Bhupalpally", "Jogulamba Gadwal", "Kamareddy", "Karimnagar", "Khammam", "Komaram Bheem Asifabad", "Mahabubabad", "Mahbubnagar", "Mancherial", "Medak", "Medchal-Malkajgiri", "Mulugu", "Nagarkurnool", "Nalgonda", "Narayanpet", "Nirmal", "Nizamabad", "Peddapalli", "Rajanna Sircilla", "Ranga Reddy", "Sangareddy", "Siddipet", "Suryapet", "Vikarabad", "Wanaparthy", "Warangal (Rural)", "Warangal (Urban)", "Yadadri Bhuvanagiri"],
+            "Tripura": ["Dhalai", "Gomati", "Khowai", "North Tripura", "Sepahijala", "South Tripura", "Unakoti", "West Tripura"],
+            "Uttar Pradesh": ["Agra", "Aligarh", "Ambedkar Nagar", "Amethi", "Amroha", "Auraiya", "Ayodhya", "Azamgarh", "Baghpat", "Bahraich", "Ballia", "Balrampur", "Banda", "Barabanki", "Bareilly", "Basti", "Bhadohi", "Bijnor", "Budaun", "Bulandshahr", "Chandauli", "Chitrakoot", "Deoria", "Etah", "Etawah", "Farrukhabad", "Fatehpur", "Firozabad", "Gautam Buddha Nagar", "Ghaziabad", "Ghazipur", "Gonda", "Gorakhpur", "Hamirpur", "Hapur", "Hardoi", "Hathras", "Jalaun", "Jaunpur", "Jhansi", "Kannauj", "Kanpur Dehat", "Kanpur Nagar", "Kasganj", "Kaushambi", "Kheri", "Kushinagar", "Lalitpur", "Lucknow", "Maharajganj", "Mahoba", "Mainpuri", "Mathura", "Mau", "Meerut", "Mirzapur", "Moradabad", "Muzaffarnagar", "Pilibhit", "Pratapgarh", "Prayagraj", "Raebareli", "Rampur", "Saharanpur", "Sambhal", "Sant Kabir Nagar", "Shahjahanpur", "Shamli", "Shravasti", "Siddharthnagar", "Sitapur", "Sonbhadra", "Sultanpur", "Unnao", "Varanasi"],
+            "Uttarakhand": ["Almora", "Bageshwar", "Chamoli", "Champawat", "Dehradun", "Haridwar", "Nainital", "Pauri Garhwal", "Pithoragarh", "Rudraprayag", "Tehri Garhwal", "Udham Singh Nagar", "Uttarkashi"],
+            "West Bengal": ["Alipurduar", "Bankura", "Birbhum", "Cooch Behar", "Dakshin Dinajpur", "Darjeeling", "Hooghly", "Howrah", "Jalpaiguri", "Jhargram", "Kalimpong", "Kolkata", "Malda", "Murshidabad", "Nadia", "North 24 Parganas", "Paschim Bardhaman", "Paschim Medinipur", "Purba Bardhaman", "Purba Medinipur", "Purulia", "South 24 Parganas", "Uttar Dinajpur"]
+        };
+
+        // Init
+        window.onload = () => {
+             loadUserData();
+             const savedPic = localStorage.getItem('gramin_profile_pic');
+             if (savedPic) updateProfileImages(savedPic);
+             
+             // Language UI Sync
+             updateLanguageUI();
+             updateText();
+             
+             populateStates();
+             
+             currentDisplayedJobs = [...jobsData];
+             renderJobs(jobsData);
+             renderApplications();
+             updateHomeStats();
+             initScrollSpy(); // Start ScrollSpy
+        };
+
+        // --- SCROLLSPY LOGIC (Fixed for smoother nav) ---
+        function initScrollSpy() {
+            const container = document.getElementById('main-scroll-container');
+            const navLinks = {
+                home: document.getElementById('nav-btn-home'),
+                jobs: document.getElementById('nav-btn-jobs'),
+                applications: document.getElementById('nav-btn-applications'),
+                settings: document.getElementById('nav-btn-settings')
+            };
+            
+            // Function to update active state
+            const updateActiveState = () => {
+                const scrollPosition = container.scrollTop;
+                const headerOffset = 100; // Adjust based on visual preference (header height)
+
+                // Get all sections
+                const sections = ['home', 'jobs', 'applications', 'settings'];
+                
+                for (const sectionId of sections) {
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        const sectionTop = section.offsetTop - headerOffset;
+                        const sectionBottom = sectionTop + section.offsetHeight;
+
+                        // Check if current scroll position is within this section
+                        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                            // Remove active from all
+                            Object.values(navLinks).forEach(btn => {
+                                if(btn) {
+                                    btn.classList.remove('nav-active', 'text-white');
+                                    btn.classList.add('text-gray-400');
+                                }
+                            });
+                            
+                            // Add active to current
+                            const activeBtn = navLinks[sectionId];
+                            if (activeBtn) {
+                                activeBtn.classList.add('nav-active', 'text-white');
+                                activeBtn.classList.remove('text-gray-400');
+                            }
+                            break; // Found the active section, stop loop
+                        }
+                    }
+                }
+            };
+
+            container.addEventListener('scroll', updateActiveState);
+            // Initial check
+            updateActiveState();
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            // Offset for fixed header (approx 80px)
+            const headerOffset = 80;
+            if(el) {
+                const elementPosition = el.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + document.getElementById('main-scroll-container').scrollTop - headerOffset;
+                
+                document.getElementById('main-scroll-container').scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // --- JOB RENDERING (Refined Card) ---
+        function renderJobs(jobs) {
+            const container = document.getElementById('jobs-container');
+            container.innerHTML = '';
+            const t = translations[currentLang];
+
+            if (jobs.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center text-gray-500 py-20">${currentLang === 'hi' ? "कोई नौकरी नहीं मिली" : "No jobs found matching your criteria."}</div>`;
+                return;
+            }
+
+            jobs.forEach((job, index) => { 
+                const title = currentLang === 'hi' ? (job.title_hi || job.title) : job.title;
+                const company = currentLang === 'hi' ? (job.company_hi || job.company) : job.company;
+                const location = currentLang === 'hi' ? (job.location_hi || job.location) : job.location;
+                const viewText = t.btn_view;
+                const applyText = t.apply;
+
+                const card = document.createElement('div');
+                card.className = "glass-panel p-5 rounded-2xl hover:border-emerald-500/30 transition-all duration-300 group hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-900/10 flex flex-col";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-${job.color}-500/10 flex items-center justify-center text-${job.color}-400 group-hover:scale-110 transition-transform">
+                                <i data-lucide="${job.icon}" width="24"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg leading-tight group-hover:text-emerald-400 transition-colors">${title}</h3>
+                                <p class="text-xs text-gray-400 font-medium mt-0.5">${company}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-[10px] bg-white/5 border border-white/5 text-gray-300 px-2.5 py-1 rounded-md font-bold uppercase tracking-wider">${job.type}</span>
+                        <span class="text-[10px] bg-white/5 border border-white/5 text-gray-300 px-2.5 py-1 rounded-md font-bold flex items-center gap-1"><i data-lucide="map-pin" width="10"></i> ${location.split(',')[0]}</span>
+                    </div>
+
+                    <div class="mt-auto flex items-center justify-between border-t border-white/5 pt-4">
+                        <div class="text-sm font-bold text-white">${job.salary}</div>
+                        <div class="flex gap-2">
+                            <button onclick="showJobDetails(${index})" class="p-2 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors"><i data-lucide="info" width="18"></i></button>
+                            <button onclick="applyForJob(${index})" class="bg-white text-black hover:bg-emerald-400 hover:text-black text-xs font-bold py-2 px-4 rounded-lg transition-all shadow-lg shadow-white/5">${applyText}</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // --- APPLICATION LOGIC ---
+        function applyForJob(index) {
+            const job = currentDisplayedJobs[index];
+            if(!job) return;
+            if (myApplications.some(app => app.id === job.id)) {
+                showToast("Already applied!", "info");
+                return;
+            }
+            myApplications.push({ ...job, appliedDate: new Date().toISOString(), status: 'Under Review' });
+            localStorage.setItem(applicationsKey, JSON.stringify(myApplications));
+            renderApplications();
+            updateHomeStats();
+            showToast("Application Sent Successfully!");
+            closeJobModal();
+        }
+
+        function removeApplication(id) {
+            myApplications = myApplications.filter(app => app.id !== id);
+            localStorage.setItem(applicationsKey, JSON.stringify(myApplications));
+            renderApplications();
+            updateHomeStats();
+            showToast(currentLang === 'hi' ? "आवेदन वापस ले लिया गया" : "Application withdrawn", "info");
+        }
+
+        function renderApplications() {
+            const container = document.getElementById('applications-container');
+            container.innerHTML = '';
+            if (myApplications.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full flex flex-col items-center justify-center py-16 text-gray-600">
+                        <div class="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mb-4"><i data-lucide="clipboard-list" width="32"></i></div>
+                        <p class="font-medium">${currentLang === 'hi' ? "कोई आवेदन नहीं मिला" : "No applications found"}</p>
+                        <p class="text-xs mt-1">${currentLang === 'hi' ? "नौकरियों के लिए आवेदन करना शुरू करें।" : "Start applying to jobs to see them here."}</p>
+                    </div>`;
+                lucide.createIcons();
+                return;
+            }
+            myApplications.forEach(app => {
+                 const title = currentLang === 'hi' ? (app.title_hi || app.title) : app.title;
+                 const dateStr = new Date(app.appliedDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+                 const btnRemoveText = currentLang === 'hi' ? "निकालें" : "Withdraw";
+                 
+                 // Localize Status
+                 const statusKey = app.status === 'Shortlisted' ? 'status_short' : (app.status === 'Closed' ? 'status_closed' : 'status_review');
+                 const displayStatus = translations[currentLang][statusKey] || app.status;
+
+                 const card = document.createElement('div');
+                 card.className = "glass-panel p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between group hover:bg-white/5 transition-all gap-4";
+                 card.innerHTML = `
+                    <div class="flex items-center gap-4 w-full">
+                        <div class="w-12 h-12 rounded-xl bg-${app.color}-500/10 flex items-center justify-center text-${app.color}-400 shrink-0">
+                            <i data-lucide="${app.icon}" width="24"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white group-hover:text-emerald-400 transition-colors">${title}</h3>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded border border-blue-500/20 font-bold uppercase">${displayStatus}</span>
+                                <span class="text-[10px] text-gray-500">• ${dateStr}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="removeApplication(${app.id})" class="text-xs text-red-400 hover:text-red-300 border border-red-500/20 bg-red-500/5 hover:bg-red-500/10 px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap self-end sm:self-center">
+                        ${btnRemoveText}
+                    </button>
+                 `;
+                 container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function updateHomeStats() {
+            const count = myApplications.length;
+            const text = currentLang === 'hi' ? `सक्रिय आवेदन` : `Active Apps`;
+            document.getElementById('t-active').textContent = count;
+            document.getElementById('t-apps').textContent = text;
+        }
+
+        // --- UTILS ---
+        function showToast(msg, type="success") {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const color = type === 'success' ? 'emerald' : 'blue';
+            el.className = `glass-panel pl-4 pr-6 py-4 rounded-xl flex items-center gap-3 border-${color}-500/30 transform transition-all duration-300 translate-y-10 opacity-0`;
+            el.innerHTML = `<div class="bg-${color}-500/20 p-1.5 rounded-full text-${color}-400"><i data-lucide="${type==='success'?'check':'info'}" width="16"></i></div><div class="text-sm font-bold text-white">${msg}</div>`;
+            box.appendChild(el);
+            lucide.createIcons();
+            requestAnimationFrame(() => el.classList.remove('translate-y-10', 'opacity-0'));
+            setTimeout(() => { el.classList.add('translate-y-10', 'opacity-0'); setTimeout(()=>el.remove(), 300); }, 3000);
+        }
+
+        function toggleTheme() {
+            const isDark = document.getElementById('theme-toggle').checked;
+            document.body.classList.toggle('light-mode', !isDark);
+            document.getElementById('theme-label').textContent = isDark ? (currentLang==='hi'?"डार्क मोड":"Dark Mode") : (currentLang==='hi'?"लाइट मोड":"Light Mode");
+            document.getElementById('theme-icon').setAttribute('data-lucide', isDark ? 'moon' : 'sun');
+            localStorage.setItem('gramin_pref_theme', isDark ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            localStorage.setItem('gramin_lang', currentLang);
+            updateLanguageUI();
+            updateText();
+            renderJobs(currentDisplayedJobs);
+            renderApplications();
+            populateStates(); // Re-populate to change placeholder text
+        }
+
+        function updateLanguageUI() {
+            const lblEn = document.getElementById('label-en');
+            const lblHi = document.getElementById('label-hi');
+            if(currentLang === 'en') {
+                lblEn.className = "text-xs font-bold text-emerald-400 transition-colors";
+                lblHi.className = "text-xs font-bold text-gray-500 font-['Hind'] transition-colors";
+            } else {
+                lblEn.className = "text-xs font-bold text-gray-500 transition-colors";
+                lblHi.className = "text-xs font-bold text-emerald-400 font-['Hind'] transition-colors";
+            }
+        }
+
+        // --- SEARCH & LOCATION ---
+        
+        function populateStates() {
+            const stateSelect = document.getElementById('state-select');
+            const placeholder = currentLang === 'hi' ? "राज्य चुनें" : "Select State";
+            stateSelect.innerHTML = `<option value="" disabled selected id="opt-state">${placeholder}</option>`;
+            
+            Object.keys(indiaLocations).sort().forEach(state => {
+                const option = document.createElement('option');
+                option.value = state;
+                option.textContent = state;
+                stateSelect.appendChild(option);
+            });
+        }
+
+        function populateCities() {
+            const stateSelect = document.getElementById('state-select');
+            const citySelect = document.getElementById('city-select');
+            const selectedState = stateSelect.value;
+            
+            const placeholder = currentLang === 'hi' ? "जिला/शहर" : "District/City";
+            citySelect.innerHTML = `<option value="" disabled selected id="opt-city">${placeholder}</option>`;
+            citySelect.disabled = true;
+            
+            if (selectedState && indiaLocations[selectedState]) {
+                indiaLocations[selectedState].sort().forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city;
+                    option.textContent = city;
+                    citySelect.appendChild(option);
+                });
+                citySelect.disabled = false;
+            }
+        }
+
+        function performSearch(catOverride) {
+            const keyword = document.getElementById('job-search').value.toLowerCase();
+            const cat = catOverride || document.getElementById('home-job-category').value;
+            const state = document.getElementById('state-select').value;
+            const city = document.getElementById('city-select').value;
+
+            const filtered = jobsData.filter(j => {
+                const matchesKeyword = j.title.toLowerCase().includes(keyword) || j.company.toLowerCase().includes(keyword);
+                const matchesCat = cat === "" || j.category === cat;
+                // Simple location matching
+                const matchesState = state === "" || j.location.includes(state);
+                const matchesCity = city === "" || j.location.includes(city);
+                
+                return matchesKeyword && matchesCat && matchesState && matchesCity;
+            });
+            
+            currentDisplayedJobs = filtered;
+            renderJobs(filtered);
+            scrollToSection('jobs');
+        }
+
+        // --- DATA PERSISTENCE ---
+        function loadUserData() {
+            const name = localStorage.getItem('gramin_user_name');
+            if(name) {
+                document.getElementById('settings-name').value = name;
+                document.getElementById('home-profile-name').textContent = name;
+            }
+            const theme = localStorage.getItem('gramin_pref_theme');
+            if(theme === 'light') {
+                document.getElementById('theme-toggle').checked = false;
+                toggleTheme();
+            }
+            const alerts = localStorage.getItem('gramin_pref_alerts');
+            const whatsapp = localStorage.getItem('gramin_pref_whatsapp');
+            if(alerts !== null) document.getElementById('toggle1').checked = (alerts === 'true');
+            if(whatsapp !== null) document.getElementById('toggle2').checked = (whatsapp === 'true');
+        }
+
+        function saveProfileSettings() {
+            const name = document.getElementById('settings-name').value;
+            localStorage.setItem('gramin_user_name', name);
+            document.getElementById('home-profile-name').textContent = name;
+            showToast("Profile Updated");
+        }
+
+        function savePreferences() {
+            const alerts = document.getElementById('toggle1').checked;
+            const whatsapp = document.getElementById('toggle2').checked;
+            localStorage.setItem('gramin_pref_alerts', alerts);
+            localStorage.setItem('gramin_pref_whatsapp', whatsapp);
+            showToast("Preferences Saved");
+        }
+
+        // --- PROFILE IMAGE LOGIC ---
+        function handleProfileUpload(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imageData = e.target.result;
+                    try {
+                        localStorage.setItem('gramin_profile_pic', imageData);
+                        updateProfileImages(imageData);
+                        showToast("Profile photo updated!");
+                    } catch (err) {
+                        showToast("Image too large to save locally!", "info");
+                        updateProfileImages(imageData);
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updateProfileImages(src) {
+            if (!src) return;
+            const homeImg = document.getElementById('home-profile-img');
+            const settingsImg = document.getElementById('settings-profile-img');
+            
+            if (homeImg) homeImg.src = src;
+            if (settingsImg) settingsImg.src = src;
+        }
+
+        // --- TRANSLATIONS ---
+        const translations = {
+            en: { 
+                site_name: "GRAMIN", site_suffix: "ROZGAR",
+                subtitle: "Connecting Villages", apply: "Apply", btn_view: "Details", jobs: "Jobs", apps: "Applications", settings: "Settings", home: "Home",
+                hero1: "Find Work", hero2: "Near Your Village", live_badge: "Live Jobs Available",
+                search_ph: "Search job title...", popular: "Popular:",
+                welcome: "Good Afternoon,", active_apps: "Active Apps", new_alerts: "New Alerts",
+                cat_agri: "Agri-Tech", cat_labor: "Labor", cat_logistics: "Logistics",
+                jobs_sub: "Opportunities matched for you", filter_btn: "Filter", reset_btn: "Reset",
+                opt_all_cat: "All Categories", opt_agri: "Agriculture", opt_labor: "Labor", opt_driver: "Driver", opt_logistics: "Logistics", opt_elec: "Electrician", opt_dairy: "Dairy", opt_sec: "Security",
+                opt_state: "Select State", opt_city: "District/City", search_btn: "Search",
+                pinfo_header: "Profile Details", save_btn: "Save Changes", tap_edit: "Edit Photo", logout: "Sign Out",
+                lbl_name: "Full Name", lbl_phone: "Phone Number", lbl_loc: "Location", lbl_skills: "Skills",
+                docs_header: "Documents", doc1: "Aadhar Card", doc1_stat: "Verified", doc2: "Resume / CV", doc2_stat: "Updated 2d ago",
+                pref_header: "Preferences", pref_sms: "Job Alerts", pref_sms_sub: "Get notified via SMS", pref_wa: "WhatsApp", pref_wa_sub: "Application updates", theme: "Dark Mode",
+                foot_1: "Skill India Partner", foot_2: "Verified Jobs", foot_online: "Online",
+                modal_title_main: "Job Details", modal_loc: "Location", modal_salary: "Salary", modal_exp: "Exp", modal_edu: "Edu", modal_gen: "Gender", modal_shift: "Shift", modal_desc: "Job Description", modal_call: "Call Now",
+                status_review: "Under Review", status_short: "Shortlisted", status_closed: "Closed",
+                filter_header: "Filter Jobs", filter_role: "Job Role", filter_loc: "Location", filter_reset: "Reset", filter_apply: "Apply",
+                opt_all_roles: "All Roles", opt_all_locs: "All Locations",
+                default_name: "Raju Kumar"
+            },
+            hi: { 
+                site_name: "ग्रामीण", site_suffix: "रोजगार",
+                subtitle: "गांवों को जोड़ना", apply: "आवेदन", btn_view: "विवरण", jobs: "नौकरियां", apps: "मेरे आवेदन", settings: "सेटिंग्स", home: "होम",
+                hero1: "काम खोजें", hero2: "अपने गांव के पास", live_badge: "सक्रिय नौकरियां उपलब्ध",
+                search_ph: "नौकरी खोजें...", popular: "लोकप्रिय:",
+                welcome: "शुभ दोपहर,", active_apps: "सक्रिय आवेदन", new_alerts: "नई सूचनाएं",
+                cat_agri: "कृषि", cat_labor: "मजदूर", cat_logistics: "लॉजिस्टिक्स",
+                jobs_sub: "आपके लिए उपयुक्त अवसर", filter_btn: "फिल्टर", reset_btn: "रीसेट",
+                opt_all_cat: "सभी श्रेणियां", opt_agri: "कृषि", opt_labor: "मजदूर", opt_driver: "ड्राइवर", opt_logistics: "लॉजिस्टिक्स", opt_elec: "बिजली मिस्त्री", opt_dairy: "डेयरी", opt_sec: "सुरक्षा",
+                opt_state: "राज्य चुनें", opt_city: "जिला/शहर", search_btn: "खोजें",
+                pinfo_header: "प्रोफाइल विवरण", save_btn: "बदलाव सहेजें", tap_edit: "फोटो बदलें", logout: "साइन आउट",
+                lbl_name: "पूरा नाम", lbl_phone: "फोन नंबर", lbl_loc: "स्थान", lbl_skills: "कौशल",
+                docs_header: "दस्तावेज", doc1: "आधार कार्ड", doc1_stat: "सत्यापित", doc2: "बायोडेटा", doc2_stat: "अपडेट किया गया",
+                pref_header: "प्राथमिकताएं", pref_sms: "नौकरी अलर्ट", pref_sms_sub: "SMS द्वारा सूचना पाएं", pref_wa: "व्हाट्सएप", pref_wa_sub: "आवेदन अपडेट", theme: "डार्क मोड",
+                foot_1: "स्किल इंडिया पार्टनर", foot_2: "सत्यापित नौकरियां", foot_online: "ऑनलाइन",
+                modal_title_main: "नौकरी विवरण", modal_loc: "स्थान", modal_salary: "वेतन", modal_exp: "अनुभव", modal_edu: "शिक्षा", modal_gen: "लिंग", modal_shift: "शिफ्ट", modal_desc: "विवरण", modal_call: "कॉल करें",
+                status_review: "समीक्षाधीन", status_short: "चयनित", status_closed: "बंद",
+                filter_header: "नौकरी फिल्टर", filter_role: "भूमिका", filter_loc: "स्थान", filter_reset: "रीसेट", filter_apply: "लागू करें",
+                opt_all_roles: "सभी भूमिकाएं", opt_all_locs: "सभी स्थान",
+                default_name: "राजू कुमार"
+            }
+        };
+
+        function updateText() {
+            const t = translations[currentLang];
+            const setText = (id, txt) => { const el = document.getElementById(id); if(el) el.textContent = txt; };
+            const setPh = (id, txt) => { const el = document.getElementById(id); if(el) el.placeholder = txt; };
+
+            setText('t-site-name', t.site_name); setText('t-site-suffix', t.site_suffix);
+            setText('t-subtitle', t.subtitle);
+            setText('nav-btn-home', t.home); setText('nav-btn-jobs', t.jobs); setText('nav-btn-applications', t.apps); setText('nav-btn-settings', t.settings);
+            setText('mob-nav-home', t.home); setText('mob-nav-jobs', t.jobs); setText('mob-nav-apps', t.apps); setText('mob-nav-settings', t.settings);
+            setText('t-hero-1', t.hero1); setText('t-hero-2', t.hero2); setText('t-live-badge', t.live_badge);
+            setPh('job-search', t.search_ph); setText('t-popular-lbl', t.popular); setText('t-search-btn', t.search_btn);
+            setText('t-welcome', t.welcome); setText('t-apps', t.active_apps); setText('t-alerts', t.new_alerts);
+            setText('t-cat-1', t.cat_agri); setText('t-cat-2', t.cat_labor); setText('t-cat-3', t.cat_logistics);
+            setText('t-jobs-header', t.jobs); setText('t-jobs-sub', t.jobs_sub); setText('t-filter-btn', t.filter_btn); setText('t-reset-btn', t.reset_btn);
+            
+            // Name Update Logic
+            const savedName = localStorage.getItem('gramin_user_name');
+            const profileName = savedName || t.default_name;
+            const elProfileName = document.getElementById('home-profile-name');
+            const elSettingsName = document.getElementById('settings-name');
+            
+            if(elProfileName) elProfileName.textContent = profileName;
+            // Only update settings input if user hasn't typed in it yet or it matches default
+            if(elSettingsName && (!savedName || savedName === translations.en.default_name || savedName === translations.hi.default_name)) {
+                elSettingsName.value = profileName;
+            }
+
+            setText('opt-all-cat', t.opt_all_cat); setText('opt-agri', t.opt_agri); setText('opt-labor', t.opt_labor); 
+            setText('opt-driver', t.opt_driver); setText('opt-logistics', t.opt_logistics); setText('opt-elec', t.opt_elec); 
+            setText('opt-dairy', t.opt_dairy); setText('opt-sec', t.opt_sec);
+            
+            setText('t-apps-header', t.apps);
+            
+            setText('t-settings-header', t.settings); setText('t-pinfo-header', t.pinfo_header); setText('t-save-btn', t.save_btn); 
+            setText('t-tap-change', t.tap_edit); setText('t-logout', t.logout);
+            setText('t-lbl-name', t.lbl_name); setText('t-lbl-phone', t.lbl_phone); setText('t-lbl-loc', t.lbl_loc); setText('t-lbl-skills', t.lbl_skills);
+            setText('t-docs-header', t.docs_header); setText('t-doc1', t.doc1); setText('t-doc1-status', t.doc1_stat); setText('t-doc2', t.doc2); setText('t-doc2-status', t.doc2_stat);
+            setText('t-pref-header', t.pref_header); setText('t-pref-sms', t.pref_sms); setText('t-pref-sms-sub', t.pref_sms_sub); 
+            setText('t-pref-wa', t.pref_wa); setText('t-pref-wa-sub', t.pref_wa_sub); setText('theme-label', t.theme);
+            
+            setText('t-foot-1', t.foot_1); setText('t-foot-2', t.foot_2); setText('t-online', t.foot_online);
+            
+            setText('t-modal-title-main', t.modal_title_main); setText('t-modal-lbl-loc', t.modal_loc); setText('t-modal-lbl-salary', t.modal_salary);
+            setText('t-modal-lbl-exp', t.modal_exp); setText('t-modal-lbl-edu', t.modal_edu); setText('t-modal-lbl-gender', t.modal_gen); setText('t-modal-lbl-shift', t.modal_shift);
+            setText('t-modal-header-desc', t.modal_desc); setText('t-modal-btn-call', t.modal_call);
+            
+            setText('t-filter-header', t.filter_header); setText('t-filter-role', t.filter_role); setText('t-filter-loc', t.filter_loc);
+            setText('t-filter-reset', t.filter_reset); setText('t-filter-apply', t.filter_apply); 
+            setText('opt-all-roles', t.opt_all_roles); setText('opt-all-locs', t.opt_all_locs);
+        }
+
+        // --- FILTER & MODALS ---
+        function openFilterModal() { document.getElementById('filter-modal').classList.remove('hidden'); populateFilters(); }
+        function closeFilterModal() { document.getElementById('filter-modal').classList.add('hidden'); }
+        function closeJobModal() { document.getElementById('job-modal').classList.add('hidden'); }
+        
+        function populateFilters() {
+            const sel = document.getElementById('filter-title');
+            if(sel.children.length <= 1) {
+                [...new Set(jobsData.map(j=>j.title))].forEach(t => {
+                    const opt = document.createElement('option'); opt.value=t; opt.text=t; sel.add(opt);
+                });
+            }
+        }
+        function applyFilters() {
+            const role = document.getElementById('filter-title').value;
+            const filtered = jobsData.filter(j => role === 'all' || j.title === role);
+            currentDisplayedJobs = filtered;
+            renderJobs(filtered);
+            closeFilterModal();
+            showToast(`${filtered.length} Jobs Found`, "info");
+            scrollToSection('jobs');
+        }
+        function resetFilters() {
+            currentDisplayedJobs = [...jobsData];
+            renderJobs(jobsData);
+            document.getElementById('filter-title').value = 'all';
+        }
+
+        function showJobDetails(index) {
+            const job = currentDisplayedJobs[index];
+            document.getElementById('modal-title').textContent = currentLang==='hi'?job.title_hi:job.title;
+            document.getElementById('modal-company').textContent = currentLang==='hi'?job.company_hi:job.company;
+            document.getElementById('modal-desc').textContent = `Full details for ${job.title} at ${job.company}. Salary: ${job.salary}. Contact: ${job.mobile}.`;
+            document.getElementById('call-btn').href = `tel:${job.mobile}`;
+            document.getElementById('job-modal').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
